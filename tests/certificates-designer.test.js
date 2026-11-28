@@ -41,6 +41,8 @@ test('المصمّم: التنظيف يرفض الصور غير الآمنة و�
   }
   assert.equal(D.isSafeImageSrc(PNG), true);
   assert.equal(D.isSafeImageSrc('https://cdn.example.com/logo.png'), true);
+  assert.equal(D.isSafeImageSrc('/certificates/pass-bg.jpg'), true, 'خلفية من public/certificates');
+  for (const bad of ['/certificates/../x.jpg', '/other/a.jpg', '/certificates/a.svg', '//evil.com/certificates/a.jpg']) assert.equal(D.isSafeImageSrc(bad), false, bad);
   assert.equal(D.isSafeImageSrc(`data:image/png;base64,${'A'.repeat(D.MAX_IMAGE_CHARS + 500)}`), false, 'حد الحجم');
 
   const out = D.sanitizeDesign({

@@ -59,6 +59,8 @@ const oneOf = (v, list, d) => (list.includes(v) ? v : d);
 export function isSafeImageSrc(src) {
   if (typeof src !== 'string' || src.length === 0 || src.length > MAX_IMAGE_CHARS + 200) return false;
   if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)) return true;
+  // خلفية من ملفات الموقع نفسه (public/certificates/*) — نفس الأصل، فلا مشكلة CORS في PDF
+  if (/^\/certificates\/[A-Za-z0-9._-]{1,60}\.(png|jpe?g|webp)$/.test(src)) return true;
   return /^https:\/\/[^\s"'<>()\\]+$/.test(src) && src.length <= 500;
 }
 
