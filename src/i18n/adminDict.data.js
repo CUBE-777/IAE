@@ -2710,5 +2710,161 @@ export const ADMIN_DICT = {
  "تعذر تحميل حالة قسم الألعاب.": {
   "fr": "Impossible de charger le statut de la section Jeux.",
   "en": "Couldn't load the Games section status."
+ },
+ "الدعوات": {
+  "fr": "Invitations",
+  "en": "Invitations"
+ },
+ "تعذّر تحميل الدعوات": {
+  "fr": "Impossible de charger les invitations",
+  "en": "Couldn't load the invitations"
+ },
+ "نُسخ الرابط": {
+  "fr": "Lien copié",
+  "en": "Link copied"
+ },
+ "انسخ الرابط": {
+  "fr": "Copiez le lien",
+  "en": "Copy the link"
+ },
+ "حدّد تاريخ ووقت الحفل أولًا": {
+  "fr": "Indiquez d'abord la date et l'heure de la cérémonie",
+  "en": "Set the ceremony date and time first"
+ },
+ "حذف هذه الدعوة نهائيًا؟ سيتوقف رابطها عن العمل.": {
+  "fr": "Supprimer définitivement cette invitation ? Son lien cessera de fonctionner.",
+  "en": "Permanently delete this invitation? Its link will stop working."
+ },
+ "إعدادات الدعوة": {
+  "fr": "Paramètres de l'invitation",
+  "en": "Invitation settings"
+ },
+ "تاريخ ووقت الحفل (توقيت المغرب) *": {
+  "fr": "Date et heure de la cérémonie (heure du Maroc) *",
+  "en": "Ceremony date and time (Morocco time) *"
+ },
+ "العنوان — السطر 1": {
+  "fr": "Titre — ligne 1",
+  "en": "Heading — line 1"
+ },
+ "العنوان — السطر 2": {
+  "fr": "Titre — ligne 2",
+  "en": "Heading — line 2"
+ },
+ "الجملة التمهيدية": {
+  "fr": "Phrase d'introduction",
+  "en": "Introductory sentence"
+ },
+ "اكتب {e} حيث تُضاف e للضيفة: invité{e}": {
+  "fr": "Écrivez {e} à l'endroit où un « e » s'ajoute pour une invitée : invité{e}",
+  "en": "Write {e} where an “e” is added for a female guest: invité{e}"
+ },
+ "سطر ما بعد العنوان": {
+  "fr": "Ligne sous le titre",
+  "en": "Line below the heading"
+ },
+ "المكان (اختياري)": {
+  "fr": "Lieu (facultatif)",
+  "en": "Venue (optional)"
+ },
+ "عبارة الشكر": {
+  "fr": "Formule de remerciement",
+  "en": "Thank-you line"
+ },
+ "السماح للضيف بتنزيل PDF": {
+  "fr": "Autoriser l'invité à télécharger le PDF",
+  "en": "Allow the guest to download the PDF"
+ },
+ "الضيوف": {
+  "fr": "Invités",
+  "en": "Guests"
+ },
+ "احفظ إعدادات الدعوة أولًا لتتمكن من إضافة الضيوف.": {
+  "fr": "Enregistrez d'abord les paramètres de l'invitation pour pouvoir ajouter des invités.",
+  "en": "Save the invitation settings first so you can add guests."
+ },
+ "الاسم (مع اللقب) *": {
+  "fr": "Nom (avec civilité) *",
+  "en": "Name (with title) *"
+ },
+ "الجنس (للصياغة الفرنسية)": {
+  "fr": "Genre (pour l'accord en français)",
+  "en": "Gender (for French agreement)"
+ },
+ "ذكر — invité": {
+  "fr": "Masculin — invité",
+  "en": "Male — invité"
+ },
+ "أنثى — invitée": {
+  "fr": "Féminin — invitée",
+  "en": "Female — invitée"
+ },
+ "حفظ التعديل": {
+  "fr": "Enregistrer la modification",
+  "en": "Save changes"
+ },
+ "+ إضافة ضيف": {
+  "fr": "+ Ajouter un invité",
+  "en": "+ Add guest"
+ },
+ "إضافة جماعية": {
+  "fr": "Ajout en masse",
+  "en": "Bulk add"
+ },
+ "سطر لكل ضيف: الاسم | الصفة | f للضيفة (اتركه فارغًا للضيف)": {
+  "fr": "Une ligne par invité : Nom | Fonction | f pour une invitée (laisser vide pour un invité)",
+  "en": "One line per guest: Name | Title | f for a female guest (leave empty for a male guest)"
+ },
+ "إضافة القائمة": {
+  "fr": "Ajouter la liste",
+  "en": "Add the list"
+ },
+ "الضيف": {
+  "fr": "Invité",
+  "en": "Guest"
+ },
+ "لم تُفتح": {
+  "fr": "Non ouverte",
+  "en": "Not opened"
+ },
+ "معاينة": {
+  "fr": "Aperçu",
+  "en": "Preview"
+ },
+ "واتساب": {
+  "fr": "WhatsApp",
+  "en": "WhatsApp"
+ },
+ "إلغاء الرابط": {
+  "fr": "Révoquer le lien",
+  "en": "Revoke link"
+ },
+ "ملغاة": {
+  "fr": "Révoquée",
+  "en": "Revoked"
+ },
+ "سيحضر": {
+  "fr": "Présence confirmée",
+  "en": "Attending"
+ },
+ "اعتذر": {
+  "fr": "A décliné",
+  "en": "Declined"
+ },
+ "فُتحت": {
+  "fr": "Ouverte",
+  "en": "Opened"
+ },
+ "حُفظت إعدادات الدعوة": {
+  "fr": "Paramètres de l'invitation enregistrés",
+  "en": "Invitation settings saved"
+ },
+ "أُضيف الضيف": {
+  "fr": "Invité ajouté",
+  "en": "Guest added"
+ },
+ "أُضيفت الدعوات": {
+  "fr": "Invitations ajoutées",
+  "en": "Invitations added"
  }
 };

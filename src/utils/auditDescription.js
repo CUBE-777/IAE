@@ -33,6 +33,18 @@ const PATTERNS = [
   [/^منح صفة إدارية لمنخرط قائم: (.+) \((.+)\) — الدور: (.+)$/s, "Rôle d'administrateur accordé à l'adhérent existant : $1 ($2) — rôle : $3", 'Granted admin role to existing member: $1 ($2) — role: $3', [3]],
   [/^إنشاء مسؤول جديد: (.+) \((.+)\) — الدور: (.+)$/s, 'Nouvel administrateur créé : $1 ($2) — rôle : $3', 'Created new admin: $1 ($2) — role: $3', [3]],
   [/^إزالة صلاحية الوصول عن المسؤول (.+) \((.+)\)$/s, "Accès retiré à l'administrateur $1 ($2)", 'Removed access for admin $1 ($2)'],
+  [/^حفظ إعدادات دعوات نشاط$/, "Enregistrement des paramètres d'invitations d'une activité", "Saved activity invitation settings"],
+  [/^إضافة (\d+) دعوة$/, "Ajout de $1 invitation(s)", "Added $1 invitation(s)"],
+  [/^إلغاء دعوة$/, "Invitation révoquée", "Revoked an invitation"],
+  [/^إعادة تفعيل دعوة$/, "Invitation réactivée", "Re-enabled an invitation"],
+  [/^حذف دعوة$/, "Invitation supprimée", "Deleted an invitation"],
+  [/^إدارة الألعاب$/, "Gestion des jeux", "Games management"],
+  [/^تسوية نقاط ألعاب$/, "Ajustement des points de jeux", "Adjusted game points"],
+  [/^تأكيد البريد الإلكتروني للمنخرط أثناء التفعيل$/, "Confirmation de l'e-mail de l'adhérent lors de l'activation", "Confirmed the member's email during activation"],
+  [/^إعادة إصدار رابط استعادة الدخول للعضو (.+)$/s, "Nouveau lien de récupération d'accès émis pour le membre $1", "Re-issued a sign-in recovery link for member $1"],
+  [/^ربط الحساب الإداري (.+) بفضاء المنخرطين وببطاقة المكتب$/s, "Compte administrateur $1 lié à l'espace adhérents et à la fiche du bureau", "Linked admin account $1 to the members' space and the board card"],
+  [/^إضافة فئة ميزانية: (.+)$/s, "Ajout d'une catégorie budgétaire : $1", "Added budget category: $1"],
+  [/^تعديل فئة ميزانية: (.+)$/s, "Modification d'une catégorie budgétaire : $1", "Updated budget category: $1"],
 ];
 
 // عبارات ثابتة أو بادئات متبوعة باسم/موسم (دوال SQL). تُطابَق من بداية النص، والباقي يُلحق كما هو.

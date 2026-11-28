@@ -2526,7 +2526,7 @@
         "field": "Champ",
         "problem": "Problème",
         "blocked": "Corrigez les erreurs du fichier et rechargez-le ; rien n’est importé tant qu’un élément est invalide.",
-        "import": "Importer {{count}} défis en brouillon",
+        "import": "Importer {{count}} défi(s) en brouillon",
         "draftOnly": "Brouillons uniquement — publiez ensuite depuis le constructeur.",
         "results": "Résultats de l’import",
         "created": "créés",

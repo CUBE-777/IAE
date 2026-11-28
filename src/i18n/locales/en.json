@@ -2526,7 +2526,7 @@
         "field": "Field",
         "problem": "Problem",
         "blocked": "Fix the errors in the file and upload it again; nothing is imported while any item is invalid.",
-        "import": "Import {{count}} challenges as drafts",
+        "import": "Import {{count}} challenge(s) as drafts",
         "draftOnly": "Drafts only — publish later from the builder.",
         "results": "Import results",
         "created": "created",

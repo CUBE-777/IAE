@@ -114,6 +114,12 @@ export const SERVER_DICT = {
  "تجاوزت عدد المحاولات المسموح بها لهذا الرابط. اطلب رابطًا جديدًا من الإدارة.": { fr: "Vous avez dépassé le nombre d'essais autorisés pour ce lien. Demandez un nouveau lien à l'administration.", en: "You have exceeded the allowed attempts for this link. Ask the administration for a new link." },
  "هذا البريد مسجّل مسبقًا. تواصل مع الإدارة.": { fr: "Cet e-mail est déjà enregistré. Contactez l'administration.", en: "This email is already registered. Contact the administration." },
  "رابط التفعيل غير صالح أو منتهي أو مستعمل. اطلب رابطًا جديدًا من الإدارة.": { fr: "Le lien d'activation est invalide, expiré ou déjà utilisé. Demandez un nouveau lien à l'administration.", en: "The activation link is invalid, expired or already used. Ask the administration for a new link." },
+ "حدّد تاريخ ووقت الحفل": { fr: "Indiquez la date et l'heure de la cérémonie.", en: "Set the ceremony date and time." },
+ "قائمة الضيوف غير صالحة (من 1 إلى 200 في المرة الواحدة)": { fr: "Liste d'invités invalide (de 1 à 200 à la fois).", en: "Invalid guest list (1 to 200 at a time)." },
+ "احفظ إعدادات الدعوة أولًا": { fr: "Enregistrez d'abord les paramètres de l'invitation.", en: "Save the invitation settings first." },
+ "الحد الأقصى 500 دعوة للنشاط": { fr: "Maximum de 500 invitations par activité.", en: "Maximum of 500 invitations per activity." },
+ "قائمة الحقول المستثناة غير صالحة": { fr: "Liste des champs exclus invalide.", en: "Invalid list of excluded fields." },
+ "metadata كبيرة جدًا": { fr: "Métadonnées trop volumineuses.", en: "Metadata too large." },
 };
 
 /** يترجم رسالة خادم عربية معروفة إلى اللغة المطلوبة؛ وإلا يُرجع النص كما هو (دون استيراد القاموس الكامل للإدارة). */
