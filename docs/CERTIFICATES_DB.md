@@ -3,6 +3,9 @@
 > الحالة: **ملفات أُنشئت واختبارات static فقط.** لم يُنفَّذ أي SQL على Supabase، ولم تُشغَّل `certificates_smoke.sql` (لا PostgreSQL في بيئة الإنشاء).
 > الملفات: `supabase/migrations/0063…0065`، `supabase/rollback/0063…0065_*_down.sql`، `supabase/tests/certificates_smoke.sql`، `tests/certificates-sql.test.js`.
 > آخر migration قبل المرحلة: `0062_games_maintenance_mode.sql`؛ بعدها: `0065_certificates_email_queue.sql`.
+> تسلسل migrations الشهادات الحالي: `0063` (المخطط) ← `0064` (RPC الإدارة) ← `0065` (طابور البريد) ← `0066` (حارس هوية عامل البريد) ← `0067` (قالب Attestation PASS) ← **`0068` (الاسم اللاتيني)**. أحدث رقم في المشروع: `0068`.
+> `0068`: ملف الرجوع `supabase/rollback/0068_certificate_latin_names_down.sql`. (لا ملف رجوع لـ `0067`: إدراج قالب فقط.)
+> ⚠️ `0068` وملف رجوعه ومشاهد smoke الجديدة **لم تُنفَّذ على Supabase** (لا PostgreSQL في بيئة الإنشاء)؛ المتحقَّق منه فعليًا اختبارات Node الثابتة وبعض المنطق الخالص فقط (راجع القسم 12).
 
 ## 1. الجداول
 
@@ -101,3 +104,54 @@ token_hash = hex( sha256( token ) )                                             
 2. **إلغاء/claim**: الجلسة 1: `begin; select certificate_revoke('<cert>');` (دون commit). الجلسة 2: `select certificate_email_claim_next('t');` → يتخطّى المهمة (SKIP LOCKED) ولا يُرسل. بعد commit الأولى: claim يعيد null والمهمة `cancelled`.
 3. **إلغاء أثناء sending**: claim ثم revoke → `email_was_sending = true` وحدث `revoked_during_send`؛ `certificate_email_recheck` ترجع false.
 4. **تدوير/إصدار**: الجلسة 1 `certificate_issue_campaign` (دون commit)؛ الجلسة 2 `certificate_rotate_token_secret()` → تنتظر الإصدار (قفل السرّ).
+
+## 12. الاسم اللاتيني للمستفيد (migration 0068)
+
+**المشكلة:** كان snapshot الاسم واحدًا (`recipient_name`، عربي غالبًا)، فتظهر الشهادة الفرنسية/الإنجليزية بالحروف العربية.
+**الحل:** snapshot ثانٍ **اختياري** للاسم اللاتيني، يُلتقط عند إضافة المستفيد ويُنسخ عند الإصدار، ويُختار عند العرض حسب **لغة الحملة/الشهادة** (لا لغة واجهة المستخدم). ليس ترجمة لمعنى الاسم ولا تحويلًا آليًا للحروف.
+
+### 12.1 الأعمدة (NULL مسموح، 2..120 حرفًا عند وجودها)
+
+| العمود | الجدول | الدور |
+|---|---|---|
+| `display_name_latin` | `certificate_recipients` | snapshot الاسم اللاتيني وقت الإضافة |
+| `recipient_name_latin` | `certificates` | snapshot وقت الإصدار (يُنسخ من المستفيد) — **غير مُضاف لمنح SELECT** (محجوب عن العميل كـ `token_hash`؛ يُقرأ داخل دوال SECURITY DEFINER فقط) |
+
+الأعمدة القديمة (`display_name`, `recipient_name`) لم تتغيّر ولم يُعَد تفسيرها. **لا backfill** للسجلات القديمة: تبقى `NULL`.
+
+### 12.2 مصدر الاسم اللاتيني
+
+| مسار الإضافة | المصدر |
+|---|---|
+| `certificate_add_attendance_recipients` | `members.translations->>'name_latin'` (داخل القاعدة، لا من الواجهة) |
+| `certificate_add_member_recipient` | `name_latin` من سجل العضو نفسه |
+| `certificate_add_external_recipient(p_campaign_id, p_name, p_email, p_name_latin)` | حقل اختياري في `AddExternalModal`؛ إن أُدخل ولم يكن صالحًا يُرفض بـ `certificate_latin_name_invalid` |
+
+التوقيع الجديد دالة **واحدة** بلا overload؛ `p_name_latin DEFAULT NULL` فيعمل الاستدعاء القديم بثلاث معاملات (موضعيًا أو بالأسماء). الواجهة لا ترسل `p_name_latin` عند فراغه.
+
+### 12.3 الصلاحية والتنظيف
+
+`certificate_clean_latin_name(text)` (مساعد داخلي بلا منح): يطوي المسافات، ويقبل فقط 2..120 حرفًا تبدأ بحرف لاتيني (مع المشكّلة) وتحوي حروفًا لاتينية ومسافات و`'` و`’` و`.` و`-`. أي شيء آخر (فارغ، عربية، أرقام، رموز، طول خارج النطاق) يُعامل **كأنه غير موجود**. النسخة المطابقة في JS: `src/utils/certificateNames.js` (للتحقق في النماذج وللاختبارات؛ ويتحقق اختبار من تطابق التعبير النمطي بين النسختين).
+
+### 12.4 قاعدة الاختيار والـ fallback (مصدر واحد: `certificate_pick_name(lang, name, latin)`)
+
+| لغة الحملة | الاسم المعروض |
+|---|---|
+| `ar` | `recipient_name` |
+| `fr` / `en` | `recipient_name_latin` إن كان موجودًا وصالحًا، وإلا `recipient_name` |
+
+تستعملها: `get_certificate_render_data` (PDF وZIP) ← حقل `recipient_name` نفسه فلا يتغيّر Renderer ولا متغيّرات القوالب (`{{recipient_name}}` كما في 0067)؛ `verify_certificate` (يُختار الاسم أولًا ثم يُطبَّق `full / masked / none`؛ الملغاة بلا اسم)؛ `certificate_email_claim_next` (حقل `recipient_name` نفسه فلا يتغيّر عامل البريد). الشهادات القديمة (`recipient_name_latin = NULL`) تعرض الاسم الأصلي في كل اللغات دون أي تعديل في بياناتها.
+
+### 12.5 الحماية
+
+`certificates_guard()` و`certificate_recipients_guard()` أُضيف إليهما العمودان الجديدان ضمن الحقول الثابتة (باقي الحمايات مطابقة لـ 0063: الإلغاء نهائي، لا نقل ملكية، تضييق الخصوصية فقط، تصفير `member_id` عند حذف العضو). لم تُعطَّل مشغّلات ولم تُمسّ RLS ولا الأدوار ولا حمايات 0066.
+
+### 12.6 النشر والرجوع
+
+1. **النشر:** (أ) طبّق `0068` على Supabase (SQL Editor؛ جرّب بـ `rollback;` أولًا)، (ب) شغّل `supabase/tests/certificates_smoke.sql` على بيئة **تجريبية**، (ج) انشر الواجهة. **لا إعادة نشر لـ Edge Function** (لا تغيير في `certificate-email-worker`). الواجهة الجديدة تقرأ `display_name_latin` فلا تنشرها قبل تطبيق `0068`.
+2. **الرجوع:** أرجِع الواجهة أولًا، ثم `0068_certificate_latin_names_down.sql`. يعيد الحمايات والدوال لتعريفاتها السابقة حرفيًا قبل حذف العمودين، ولا يُعيد توقيعات عامل البريد القديمة غير المحروسة، ويُرفض إن وُجدت أسماء لاتينية مخزّنة ما لم يُنفَّذ في الجلسة نفسها `set iae.rollback_0068_discard_latin = 'yes';` بعد تصدير نسخة.
+
+### 12.7 ما اختُبر فعليًا وما لم يُختبر
+
+- **اختُبر (Node، ثابت + منطق خالص):** `tests/certificate-latin-names.test.js` — قاعدة الاختيار بـ JS، تطابق regex بين JS وSQL، بنية SQL (الأعمدة، المشغّلات محفوظة حرفيًا ما عدا إضافة العمودين، التقاط الاسم، الإصدار، render/verify/claim، المنح، عدم وجود overload)، ملف الرجوع مطابق للتعريفات القديمة حرفيًا، نماذج PDF/ZIP، تطبيع نتيجة التحقق العام، مفاتيح الترجمة.
+- **لم يُختبر (يحتاج Supabase تجريبي):** تشغيل `0068` والرجوع فعليًا، سلوك regex `\u` في PostgreSQL، المشغّلات والمنح والـ RLS فعليًا، `certificates_smoke.sql` (المشهد «2ب» الجديد + تحديث استدعاءات 0066 القديمة فيه)، وتوليد PDF فعليًا في المتصفح.

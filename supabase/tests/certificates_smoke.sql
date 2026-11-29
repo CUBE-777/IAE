@@ -1,7 +1,7 @@
 -- ============================================================
--- supabase/tests/certificates_smoke.sql — فحص سلوكي لنظام الشهادات (0063 → 0065). يعمل داخل معاملة تُلغى (rollback) ولا يترك أثرًا.
+-- supabase/tests/certificates_smoke.sql — فحص سلوكي لنظام الشهادات (0063 → 0068). يعمل داخل معاملة تُلغى (rollback) ولا يترك أثرًا.
 --
--- التشغيل: الصق الملف كاملًا في Supabase → SQL Editor (أو: psql "$DB_URL" -f supabase/tests/certificates_smoke.sql) بعد تطبيق 0063 → 0065.
+-- التشغيل: الصق الملف كاملًا في Supabase → SQL Editor (أو: psql "$DB_URL" -f supabase/tests/certificates_smoke.sql) بعد تطبيق 0063 → 0068.
 -- ⚠️ شغّله على بيئة تجريبية لا على الإنتاج (رغم الإلغاء الكامل، فهو يكتب مؤقتًا في auth.users/members/audit_logs).
 -- أي فشل يرفع استثناءً يبدأ بـ FAIL: ويذكر السبب. النجاح = رسالة NOTICE في النهاية.
 -- ملاحظة: السباق الحقيقي بين جلستين (إلغاء/إرسال، ترقيم متزامن) لا يمكن محاكاته في معاملة واحدة؛ هنا يُختبر المنطق المتسلسل
@@ -10,6 +10,9 @@
 -- يغطّي: صلاحيات الأدوار، RLS وعزل members_manager، حماية السرّ، الحملة ودورة حياتها، منع التكرار، الترقيم، الرمز والتحقق العام،
 --   خصوصية الاسم (تضييق فقط)، تدوير السرّ (المطوّر وحده) وأثره، حذف العضو وبقاء الشهادة وعدم نقل الملكية، الإلغاء ومنع الإرسال،
 --   الطابور (claim/recheck/complete/retry/stale)، الأرشفة، الثبات (immutability)، وعدم تسرّب PII إلى audit_logs.
+--   + (0068) الاسم اللاتيني: الالتقاط (حضور/يدوي/خارجي)، snapshot الإصدار وثباته، اختيار الاسم حسب لغة الحملة في render/التحقق/البريد، full/masked/none،
+--   الملغاة بلا اسم، fallback للقيم الفارغة/غير الصالحة، حجب العمود الجديد عن anon/authenticated، وعدم كشفه لمراجع members_manager.
+--   ملاحظة: استدعاءات recheck/complete في المراحل القديمة حُدّثت لتوقيعات 0066 (بهوية العامل 'smoke_worker')؛ التوقيعان القديمان حُذفا في 0066.
 -- ============================================================
 begin;
 
@@ -278,17 +281,17 @@ begin
   reset role;
   got := public.certificate_email_claim_next('smoke_worker');
   if got is null or got ->> 'certificate_id' <> c_x::text then raise exception 'FAIL: claim لا يعيد المهمة المنتظرة'; end if;
-  if not public.certificate_email_recheck(qid2) then raise exception 'FAIL: recheck false لشهادة صالحة'; end if;
+  if not public.certificate_email_recheck(qid2, 'smoke_worker') then raise exception 'FAIL: recheck false لشهادة صالحة'; end if;
   if public.certificate_email_claim_next('smoke_worker') is not null then raise exception 'FAIL: claim ثانٍ أعاد مهمة (يجب لا شيء)'; end if;
   set local role authenticated;
   perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   got2 := public.certificate_revoke(c_x, null);
   if (got2 ->> 'email_was_sending') <> 'true' then raise exception 'FAIL: الإلغاء أثناء الإرسال لم يُوثَّق'; end if;
   reset role;
-  if public.certificate_email_recheck(qid2) then raise exception 'FAIL: recheck true بعد الإلغاء'; end if;
+  if public.certificate_email_recheck(qid2, 'smoke_worker') then raise exception 'FAIL: recheck true بعد الإلغاء'; end if;
   select count(*) into n from public.certificate_email_logs where queue_id = qid2 and event = 'revoked_during_send';
   if n < 1 then raise exception 'FAIL: لا حدث revoked_during_send'; end if;
-  if public.certificate_email_complete(qid2, false, 'smtp_timeout') <> 'cancelled' then raise exception 'FAIL: فشل بعد الإلغاء لا يُلغى'; end if;
+  if public.certificate_email_complete(qid2, 'smoke_worker', false, 'smtp_timeout') <> 'cancelled' then raise exception 'FAIL: فشل بعد الإلغاء لا يُلغى'; end if;
 
   -- claim يلغي مهمة منتظرة لشهادة صارت ملغاة (محاكاة التسلسل: إلغاء بلا مرور على الطابور)
   -- شهادة جديدة لاختبار الإرسال الناجح والفشل وإعادة المحاولة
@@ -306,7 +309,7 @@ begin
   update public.certificate_email_queue set max_attempts = 1 where id = qid;
   got := public.certificate_email_claim_next('smoke_worker');
   if got ->> 'queue_id' <> qid::text then raise exception 'FAIL: claim لمهمة الفشل'; end if;
-  if public.certificate_email_complete(qid, false, 'smtp_timeout') <> 'failed' then raise exception 'FAIL: لم تصل المهمة إلى failed بعد استنفاد المحاولات'; end if;
+  if public.certificate_email_complete(qid, 'smoke_worker', false, 'smtp_timeout') <> 'failed' then raise exception 'FAIL: لم تصل المهمة إلى failed بعد استنفاد المحاولات'; end if;
   if exists (select 1 from public.certificate_email_logs where error_code ~ '[^a-z0-9_]') then raise exception 'FAIL: رمز خطأ غير مطابق للنمط'; end if;
   -- retry ثم إلغاء ثم retry مرفوض
   set local role authenticated;
@@ -314,7 +317,7 @@ begin
   perform public.certificate_retry_email(qid);
   reset role;
   got := public.certificate_email_claim_next('smoke_worker');
-  if public.certificate_email_complete(qid, true, null) <> 'sent' then raise exception 'FAIL: الإرسال الناجح'; end if;
+  if public.certificate_email_complete(qid, 'smoke_worker', true, null) <> 'sent' then raise exception 'FAIL: الإرسال الناجح'; end if;
   select status into s from public.certificate_email_queue where id = qid;
   if s <> 'sent' then raise exception 'FAIL: حالة sent (%)', s; end if;
   -- مهمة فاشلة ثم إلغاء الشهادة ثم retry
@@ -324,7 +327,7 @@ begin
   reset role;
   update public.certificate_email_queue set max_attempts = 1 where id = qid;
   got := public.certificate_email_claim_next('smoke_worker');
-  perform public.certificate_email_complete(qid, false, 'provider_error');
+  perform public.certificate_email_complete(qid, 'smoke_worker', false, 'provider_error');
   set local role authenticated;
   perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   perform public.certificate_revoke(c_x, null);
@@ -399,6 +402,205 @@ begin
   if public.verify_certificate(tok) ->> 'status' <> 'revoked' then raise exception 'FAIL: إلغاء شهادة مؤرشفة'; end if;
   select status into s from public.certificate_email_queue where id = qid;
   if s <> 'cancelled' then raise exception 'FAIL: مهمة بريد شهادة مؤرشفة ملغاة لم تُلغَ (%)', s; end if;
+end $$;
+
+-- ---------- المرحلة 2ب (0068): الاسم اللاتيني ----------
+do $$
+declare
+  u_sec uuid := gen_random_uuid(); u_mm uuid := gen_random_uuid();
+  m_lat uuid; m_none uuid; m_bad uuid; act uuid; tpl uuid;
+  k_fr uuid; k_ar uuid; k_en uuid;
+  r_ext_lat uuid; r_ext_none uuid; r_mem_ar uuid; r_mem_en uuid;
+  c_lat uuid; c_none uuid; c_bad uuid; c_ar uuid; c_en_ext uuid; c_en_noext uuid;
+  got jsonb; n int; denied boolean; tok text; tok2 text; q uuid;
+begin
+  if to_regprocedure('public.certificate_pick_name(text,text,text)') is null then
+    raise exception 'FAIL: 0068 غير مطبّقة (certificate_pick_name)';
+  end if;
+  reset role;
+
+  -- ---------- تجهيز (بصلاحية المالك) ----------
+  insert into auth.users (id, email) values (u_sec, '__cert_lat_sec@example.invalid'), (u_mm, '__cert_lat_mm@example.invalid');
+  insert into public.profiles (id, full_name, email, role, must_change_password) values
+    (u_sec, '__cert_lat_sec', '__cert_lat_sec@example.invalid', 'secretary_general', false),
+    (u_mm,  '__cert_lat_mm',  '__cert_lat_mm@example.invalid',  'members_manager',   false);
+  -- عضو بلاتيني صالح (وبريد)، عضو بلا translations، عضو بقيمة غير صالحة (عربية/أرقام) = تُعامل كغير موجودة
+  insert into public.members (full_name, email, status, translations) values ('عبدالنور', 'abdennour.lat@example.invalid', 'active', '{"name_latin":"  Abdennour  "}'::jsonb) returning id into m_lat;
+  insert into public.members (full_name, email, status) values ('سارة', null, 'active') returning id into m_none;
+  insert into public.members (full_name, email, status, translations) values ('كريم', null, 'active', '{"name_latin":"كريم123"}'::jsonb) returning id into m_bad;
+  insert into public.activities (title, status) values ('__cert_latin_activity__', 'published') returning id into act;
+  insert into public.activity_attendance (activity_id, member_id) values (act, m_lat), (act, m_none), (act, m_bad);
+  select id into tpl from public.certificate_templates where code = 'academic';
+
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+
+  -- ---------- 1) الحضور: اللاتيني من members.translations (منظَّفًا)، والفارغ/غير الصالح = NULL ----------
+  k_fr := public.certificate_create_campaign('Latin FR attendance', 'participation', 'attendance_based', act, tpl, 'fr', 'full');
+  if public.certificate_add_attendance_recipients(k_fr) <> 3 then raise exception 'FAIL: عدد مستفيدي الحضور ≠ 3'; end if;
+  if (select display_name_latin from public.certificate_recipients where campaign_id = k_fr and member_id = m_lat) is distinct from 'Abdennour' then
+    raise exception 'FAIL: الاسم اللاتيني لم يُلتقط من الحضور (أو لم يُنظَّف)'; end if;
+  if (select display_name from public.certificate_recipients where campaign_id = k_fr and member_id = m_lat) <> 'عبدالنور' then
+    raise exception 'FAIL: display_name تغيّر'; end if;
+  if exists (select 1 from public.certificate_recipients where campaign_id = k_fr and member_id in (m_none, m_bad) and display_name_latin is not null) then
+    raise exception 'FAIL: اسم لاتيني لعضو بلا اسم/باسم غير صالح'; end if;
+
+  -- ---------- 2) اليدوي: عضو + خارجيان (بلاتيني وبدونه) + استدعاءات التوقيع القديم + رفض لاتيني غير صالح ----------
+  k_ar := public.certificate_create_campaign('Latin AR manual', 'organization', 'manual_selection', null, tpl, 'ar', 'full');
+  k_en := public.certificate_create_campaign('Latin EN manual', 'training', 'manual_selection', null, tpl, 'en', 'masked');
+  r_mem_ar := public.certificate_add_member_recipient(k_ar, m_lat);
+  r_mem_en := public.certificate_add_member_recipient(k_en, m_lat);
+  if (select display_name_latin from public.certificate_recipients where id = r_mem_en) is distinct from 'Abdennour' then raise exception 'FAIL: اللاتيني لم يُلتقط في الإضافة اليدوية'; end if;
+  r_ext_lat  := public.certificate_add_external_recipient(k_en, 'نور الدين', 'nour.ext@example.invalid', 'Nour  Eddine');
+  r_ext_none := public.certificate_add_external_recipient(k_en, 'خارجي بلا لاتيني');                                   -- توقيع قديم: معاملان موضعيان
+  perform public.certificate_add_external_recipient(p_campaign_id => k_ar, p_name => 'خارجي ثانٍ', p_email => null);   -- توقيع قديم: بالأسماء (3 معاملات)
+  if (select display_name_latin from public.certificate_recipients where id = r_ext_lat) is distinct from 'Nour Eddine' then raise exception 'FAIL: اللاتيني للخارجي لم يُحفظ منظَّفًا'; end if;
+  if (select display_name_latin from public.certificate_recipients where id = r_ext_none) is not null then raise exception 'FAIL: لاتيني غير مطلوب ظهر للخارجي'; end if;
+  foreach tok in array array['نور', 'Nour3', 'x', repeat('A', 121), '<b>x</b>'] loop
+    denied := false;
+    begin perform public.certificate_add_external_recipient(k_en, 'اسم آخر ' || tok, null, tok); exception when others then denied := sqlerrm like '%certificate_latin_name_invalid%'; end;
+    if not denied then raise exception 'FAIL: لاتيني غير صالح مقبول (%)', tok; end if;
+  end loop;
+  select count(*) into n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = 'certificate_add_external_recipient';
+  if n <> 1 then raise exception 'FAIL: overload لـ certificate_add_external_recipient (%)', n; end if;
+
+  -- ---------- 3) الإصدار: snapshot للاسمين ----------
+  perform public.certificate_issue_campaign(k_fr);
+  perform public.certificate_issue_campaign(k_ar);
+  perform public.certificate_issue_campaign(k_en);
+  select c.id into c_lat  from public.certificates c where c.campaign_id = k_fr and c.member_id = m_lat;
+  select c.id into c_none from public.certificates c where c.campaign_id = k_fr and c.member_id = m_none;
+  select c.id into c_bad  from public.certificates c where c.campaign_id = k_fr and c.member_id = m_bad;
+  select c.id into c_ar   from public.certificates c where c.campaign_id = k_ar and c.member_id = m_lat;
+  select c.id into c_en_ext   from public.certificates c where c.campaign_id = k_en and c.recipient_name = 'نور الدين';
+  select c.id into c_en_noext from public.certificates c where c.campaign_id = k_en and c.recipient_name = 'خارجي بلا لاتيني';
+  reset role;
+  if (select recipient_name from public.certificates where id = c_lat) <> 'عبدالنور'
+     or (select recipient_name_latin from public.certificates where id = c_lat) is distinct from 'Abdennour' then raise exception 'FAIL: snapshot الإصدار للاسمين'; end if;
+  if (select recipient_name_latin from public.certificates where id = c_none) is not null or (select recipient_name_latin from public.certificates where id = c_bad) is not null then
+    raise exception 'FAIL: لاتيني ظهر لشهادة بلا اسم لاتيني صالح'; end if;
+
+  -- ---------- 4) PDF/ZIP (get_certificate_render_data): الاسم المختار حسب لغة الحملة ----------
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  if public.get_certificate_render_data(c_lat) ->> 'recipient_name' <> 'Abdennour' then raise exception 'FAIL: شهادة fr لا تعرض اللاتيني'; end if;
+  if public.get_certificate_render_data(c_none) ->> 'recipient_name' <> 'سارة' then raise exception 'FAIL: fr بلا لاتيني لا ترجع للأصلي'; end if;
+  if public.get_certificate_render_data(c_bad) ->> 'recipient_name' <> 'كريم' then raise exception 'FAIL: fr بلاتيني غير صالح لا ترجع للأصلي'; end if;
+  if public.get_certificate_render_data(c_ar) ->> 'recipient_name' <> 'عبدالنور' then raise exception 'FAIL: شهادة ar لا تعرض الأصلي'; end if;
+  if public.get_certificate_render_data(c_en_ext) ->> 'recipient_name' <> 'Nour Eddine' then raise exception 'FAIL: شهادة en لا تعرض لاتيني الخارجي'; end if;
+  if public.get_certificate_render_data(c_en_noext) ->> 'recipient_name' <> 'خارجي بلا لاتيني' then raise exception 'FAIL: en بلا لاتيني لا ترجع للأصلي'; end if;
+  got := public.get_certificate_render_data(c_lat);
+  if got ?| array['recipient_name_latin', 'member_id', 'recipient_email', 'email'] then raise exception 'FAIL: render data كشفت حقلًا جديدًا/حساسًا'; end if;
+
+  -- ---------- 5) التحقق العام (anon): full/masked/none على الاسم المختار؛ الملغاة بلا اسم ----------
+  tok := got ->> 'token';
+  reset role;
+  set local role anon;
+  got := public.verify_certificate(tok);
+  if got ->> 'holder_name' <> 'Abdennour' or got ->> 'status' <> 'valid' then raise exception 'FAIL: full/fr لا يعرض اللاتيني'; end if;
+  if got ?| array['member_id', 'email', 'recipient_email', 'recipient_name', 'recipient_name_latin', 'token_hash', 'token'] then raise exception 'FAIL: التحقق العام كشف بيانات إضافية'; end if;
+  reset role;
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  tok := public.get_certificate_render_data(c_en_ext) ->> 'token';
+  tok2 := tok;
+  reset role; set local role anon;
+  if public.verify_certificate(tok) ->> 'holder_name' <> 'N*** E*****' then raise exception 'FAIL: masked/en لا يخفي الاسم المختار (%)', public.verify_certificate(tok) ->> 'holder_name'; end if;
+  reset role; set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  tok := public.get_certificate_render_data(c_ar) ->> 'token';
+  reset role; set local role anon;
+  if public.verify_certificate(tok) ->> 'holder_name' <> 'عبدالنور' then raise exception 'FAIL: full/ar لا يعرض الأصلي'; end if;
+  reset role; set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  tok := public.get_certificate_render_data(c_lat) ->> 'token';
+  perform public.certificate_set_public_name_mode(c_lat, 'masked');
+  reset role; set local role anon;
+  if public.verify_certificate(tok) ->> 'holder_name' <> 'A*****' then raise exception 'FAIL: masked/fr على اللاتيني (%)', public.verify_certificate(tok) ->> 'holder_name'; end if;
+  reset role; set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  perform public.certificate_set_public_name_mode(c_lat, 'none');
+  reset role; set local role anon;
+  if (public.verify_certificate(tok) ->> 'holder_name') is not null then raise exception 'FAIL: none ما زال يعرض اسمًا'; end if;
+  reset role; set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  perform public.certificate_revoke(c_en_ext, 'اختبار');
+  reset role; set local role anon;
+  got := public.verify_certificate(tok2);
+  if got ->> 'status' <> 'revoked' or got ?| array['holder_name', 'recipient_name', 'recipient_name_latin'] or got::text ~* 'Nour|Eddine|نور' then
+    raise exception 'FAIL: شهادة ملغاة (en) تكشف اسمًا'; end if;
+  reset role;
+
+  -- ---------- 6) البريد: claim_next يعيد الاسم المختار في recipient_name (التحية) ----------
+  -- تفريغ المهام المنتظرة من المراحل السابقة (queued → cancelled مسموح) كي يكون claim حتميًا؛ كل شيء يُلغى بـ rollback.
+  update public.certificate_email_queue set status = 'cancelled' where status = 'queued';
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  q := public.certificate_enqueue_email(c_ar);                      -- عربية: الأصلي
+  reset role;
+  got := public.certificate_email_claim_next('smoke_latin');
+  if got is null or got ->> 'certificate_id' <> c_ar::text or got ->> 'recipient_name' <> 'عبدالنور' then raise exception 'FAIL: بريد ar لا يستعمل الاسم الأصلي'; end if;
+  if not public.certificate_email_recheck(q, 'smoke_latin') or public.certificate_email_recheck(q, 'other_worker') then raise exception 'FAIL: حماية هوية العامل (0066) متأثرة'; end if;
+  perform public.certificate_email_complete(q, 'smoke_latin', true, null);
+  -- fr بالاسم اللاتيني: شهادة عضو fr (أُلغيت خصوصيتها لا تهم البريد) بعد إضافة بريد العضو
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  q := public.certificate_enqueue_email(c_lat);
+  reset role;
+  got := public.certificate_email_claim_next('smoke_latin');
+  if got is null or got ->> 'recipient_name' <> 'Abdennour' or got ->> 'language' <> 'fr' then raise exception 'FAIL: بريد fr لا يستعمل الاسم اللاتيني (%)', got ->> 'recipient_name'; end if;
+  perform public.certificate_email_complete(q, 'smoke_latin', true, null);
+
+  -- ---------- 7) الثبات: لا تعديل للـ snapshot بعد التسجيل/الإصدار (حتى بصلاحية المالك: المشغّلات تعمل) ----------
+  denied := false;
+  begin update public.certificates set recipient_name_latin = 'Hacked' where id = c_lat; exception when others then denied := sqlerrm like '%certificate_snapshot_immutable%'; end;
+  if not denied then raise exception 'FAIL: تعديل recipient_name_latin مسموح'; end if;
+  denied := false;
+  begin update public.certificates set recipient_name_latin = null where id = c_lat; exception when others then denied := sqlerrm like '%certificate_snapshot_immutable%'; end;
+  if not denied then raise exception 'FAIL: تصفير recipient_name_latin مسموح'; end if;
+  denied := false;
+  begin update public.certificates set recipient_name_latin = 'Late Add' where id = c_none; exception when others then denied := sqlerrm like '%certificate_snapshot_immutable%'; end;
+  if not denied then raise exception 'FAIL: إضافة لاتيني لشهادة صادرة بلا لاتيني مسموحة'; end if;
+  denied := false;
+  begin update public.certificate_recipients set display_name_latin = 'Hacked' where campaign_id = k_fr and member_id = m_lat; exception when others then denied := sqlerrm like '%certificate_recipient_snapshot_immutable%'; end;
+  if not denied then raise exception 'FAIL: تعديل display_name_latin لمستفيد صادر مسموح'; end if;
+  -- مستفيد معلّق أيضًا: snapshot الإضافة ثابت
+  insert into public.certificate_recipients (campaign_id, kind, display_name, display_name_latin, eligibility_source)
+    values (k_ar, 'external', 'معلّق لاتيني', 'Pending Name', 'manual_selection');
+  denied := false;
+  begin update public.certificate_recipients set display_name_latin = 'Changed' where campaign_id = k_ar and display_name = 'معلّق لاتيني'; exception when others then denied := sqlerrm like '%certificate_recipient_snapshot_immutable%'; end;
+  if not denied then raise exception 'FAIL: تعديل display_name_latin لمستفيد معلّق مسموح'; end if;
+  denied := false;
+  begin update public.certificates set recipient_name_latin = repeat('A', 121) where id = c_none; exception when others then denied := true; end;
+  if not denied then raise exception 'FAIL: قيد طول recipient_name_latin غير فعّال'; end if;
+  delete from public.certificate_recipients where campaign_id = k_ar and display_name = 'معلّق لاتيني';   -- تنظيف المعلّق (الحذف مسموح للمعلّق)
+
+  -- ---------- 8) الصلاحيات: العمود الجديد محجوب، والمساعدات بلا منح، ومراجع members_manager لا يرى اللاتيني ----------
+  set local role authenticated;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_sec, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  denied := false;
+  begin perform recipient_name_latin from public.certificates limit 1; exception when insufficient_privilege then denied := true; end;
+  if not denied then raise exception 'FAIL: authenticated يقرأ certificates.recipient_name_latin'; end if;
+  denied := false;
+  begin perform public.certificate_pick_name('fr', 'a', 'b'); exception when insufficient_privilege then denied := true; end;
+  if not denied then raise exception 'FAIL: authenticated يستدعي certificate_pick_name'; end if;
+  denied := false;
+  begin perform public.certificate_clean_latin_name('Abdennour'); exception when insufficient_privilege then denied := true; end;
+  if not denied then raise exception 'FAIL: authenticated يستدعي certificate_clean_latin_name'; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', u_mm, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  if public.certificate_review_recipients(k_fr)::text ~ 'display_name_latin|Abdennour' then raise exception 'FAIL: مراجع members_manager يرى الاسم اللاتيني'; end if;
+  denied := false;
+  begin perform public.certificate_add_external_recipient(k_ar, 'محظور', null, 'Blocked'); exception when others then denied := sqlerrm like '%42501%' or sqlerrm like '%غير مصرّح%'; end;
+  if not denied then raise exception 'FAIL: members_manager يضيف مستفيدًا خارجيًا'; end if;
+  reset role;
+  set local role anon;
+  denied := false;
+  begin perform display_name_latin from public.certificate_recipients limit 1; exception when insufficient_privilege then denied := true; end;
+  if not denied then raise exception 'FAIL: anon يقرأ display_name_latin'; end if;
+  denied := false;
+  begin perform public.certificate_add_external_recipient(k_ar, 'x1', null, null); exception when insufficient_privilege then denied := true; end;
+  if not denied then raise exception 'FAIL: anon يستدعي certificate_add_external_recipient'; end if;
+  reset role;
 end $$;
 
 -- ---------- المرحلة الثانية: الثبات، الأرشفة، audit (بصلاحية المالك) ----------

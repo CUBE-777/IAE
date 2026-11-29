@@ -15,7 +15,7 @@ export const CERT_NAME_MODES = ['masked', 'none', 'full'];
 
 const CAMPAIGN_COLS =
   'id, title, certificate_type, eligibility_source, activity_id, activity_title_snapshot, activity_date_snapshot, template_id, language, public_name_mode, status, issued_at, archived_at, created_at';
-const RECIPIENT_COLS = 'id, campaign_id, member_id, kind, display_name, email, eligibility_source, attended_at, status, certificate_id, created_at';
+const RECIPIENT_COLS = 'id, campaign_id, member_id, kind, display_name, display_name_latin, email, eligibility_source, attended_at, status, certificate_id, created_at';
 const TEMPLATE_COLS = 'id, code, name, style, is_active';
 const TEMPLATE_DESIGN_COLS = 'id, code, name, style, design, is_system, is_active';
 
@@ -79,6 +79,7 @@ export async function fetchCertificateRecipients(campaignId, { canManage }) {
     const recipients = (data?.recipients || []).map((r) => ({
       id: r.id,
       display_name: r.display_name,
+      display_name_latin: null,
       kind: r.kind,
       eligibility_source: r.eligibility_source,
       status: r.status,
@@ -113,6 +114,7 @@ export async function fetchCertificateRecipients(campaignId, { canManage }) {
     return {
       id: r.id,
       display_name: r.display_name,
+      display_name_latin: r.display_name_latin || null,
       kind: r.kind,
       eligibility_source: r.eligibility_source,
       status: r.status,
@@ -197,11 +199,17 @@ export async function addMemberRecipient(campaignId, memberId) {
   return data;
 }
 
-export async function addExternalRecipient(campaignId, name, email) {
+/**
+ * مستفيد خارجي: الاسم الأصلي (مطلوب) + بريد واختياريًا الاسم اللاتيني (migration 0068).
+ * p_name_latin لا يُرسل إن كان فارغًا فيبقى الاستدعاء مطابقًا للتوقيع القديم (ثلاث معاملات) ولا يتأثر بتأخر تطبيق 0068.
+ */
+export async function addExternalRecipient(campaignId, name, email, nameLatin) {
+  const latin = typeof nameLatin === 'string' ? nameLatin.trim() : '';
   const { data, error } = await supabase.rpc('certificate_add_external_recipient', {
     p_campaign_id: campaignId,
     p_name: name,
     p_email: email || null,
+    ...(latin ? { p_name_latin: latin } : {}),
   });
   if (error) throw error;
   return data;

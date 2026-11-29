@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../../components/admin/Modal';
 import { searchMembersForCertificate, addMemberRecipient, addExternalRecipient } from '../../services/supabase/adminCertificates.service';
 import { notifyCertError, isValidEmail } from './certificateUi';
+import { cleanLatinName, LATIN_NAME_MAX } from '../../utils/certificateNames';
 
 /** تأكيد موحّد (إضافة من الحضور، اعتماد، رفض). */
 export function ConfirmModal({ title, children, confirmLabel, danger = false, busy = false, onConfirm, onClose }) {
@@ -102,10 +103,11 @@ export function AddMemberModal({ campaignId, existingMemberIds, onChanged, onClo
   );
 }
 
-/** إضافة مستفيد خارجي (اسم + بريد اختياري). */
+/** إضافة مستفيد خارجي (الاسم الأصلي مطلوب، الاسم اللاتيني والبريد اختياريان). الاسم اللاتيني يظهر في شهادات الحملات الفرنسية/الإنجليزية. */
 export function AddExternalModal({ campaignId, onChanged, onClose }) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
+  const [nameLatin, setNameLatin] = useState('');
   const [email, setEmail] = useState('');
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -113,15 +115,17 @@ export function AddExternalModal({ campaignId, onChanged, onClose }) {
   const submit = async (e) => {
     e.preventDefault();
     const n = name.trim();
+    const l = nameLatin.trim().replace(/\s+/g, ' ');
     const m = email.trim();
     const er = {};
     if (n.length < 2 || n.length > 200) er.name = t('admin.certificates.add.errName');
+    if (l && cleanLatinName(l) === null) er.nameLatin = t('admin.certificates.add.errNameLatin');
     if (m && !isValidEmail(m)) er.email = t('admin.certificates.add.errEmail');
     setErrors(er);
     if (Object.keys(er).length) return;
     setSaving(true);
     try {
-      await addExternalRecipient(campaignId, n, m || null);
+      await addExternalRecipient(campaignId, n, m || null, l || null);
       window.notify?.success(t('admin.certificates.add.addOk'));
       onChanged();
       onClose();
@@ -140,6 +144,13 @@ export function AddExternalModal({ campaignId, onChanged, onClose }) {
           <input id="cert_ext_name" className="admin-input" maxLength={200} value={name} onChange={(e) => setName(e.target.value)}
             aria-invalid={errors.name ? 'true' : undefined} />
           {errors.name && <p className="admin-inline-error" role="alert">{errors.name}</p>}
+        </div>
+        <div className="admin-form-group">
+          <label htmlFor="cert_ext_name_latin">{t('admin.certificates.add.externalNameLatin')}</label>
+          <input id="cert_ext_name_latin" dir="ltr" lang="fr" className="admin-input" maxLength={LATIN_NAME_MAX} value={nameLatin} onChange={(e) => setNameLatin(e.target.value)}
+            aria-invalid={errors.nameLatin ? 'true' : undefined} aria-describedby="cert_ext_name_latin_hint" autoComplete="off" />
+          <p id="cert_ext_name_latin_hint" className="admin-hint">{t('admin.certificates.add.externalNameLatinHint')}</p>
+          {errors.nameLatin && <p className="admin-inline-error" role="alert">{errors.nameLatin}</p>}
         </div>
         <div className="admin-form-group">
           <label htmlFor="cert_ext_email">{t('admin.certificates.add.externalEmail')}</label>

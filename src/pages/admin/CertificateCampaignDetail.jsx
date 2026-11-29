@@ -278,7 +278,7 @@ export default function CertificateCampaignDetail({ id, canManage, onBack }) {
               <tbody>
                 {filtered.map((r) => (
                   <tr key={r.id}>
-                    <td data-label={t('admin.certificates.recipients.colName')}><strong>{r.display_name}</strong></td>
+                    <td data-label={t('admin.certificates.recipients.colName')}><strong>{r.display_name}</strong>{r.display_name_latin ? <span className="admin-hint" dir="ltr" lang="fr" style={{ display: 'block' }}>{r.display_name_latin}</span> : null}</td>
                     <td data-label={t('admin.certificates.recipients.colEmail')} dir="ltr">
                       {canManage ? (r.email || t('admin.certificates.recipients.noEmail')) : (r.has_email ? t('admin.certificates.recipients.hasEmail') : t('admin.certificates.recipients.noEmail'))}
                     </td>
