@@ -5,6 +5,7 @@ import { getLeaderboard } from '../services';
 import { pageWindow } from '../../../utils/pagination';
 import { useAsyncData } from '../player/hooks/useAsyncData';
 import { SectionState } from '../player/components/PlayerUi';
+import { localeFor } from '../../../utils/i18nContent.js';
 
 const SIZE = 20;
 
@@ -27,7 +28,7 @@ export default function Leaderboard() {
   const name = (r) => r.display_name || t('games.play.anonymous');
   const podium = page === 1 ? rows.filter((r) => r.rank <= 3) : [];
   const rest = page === 1 ? rows.filter((r) => r.rank > 3) : rows;
-  const n = (v) => Number(v).toLocaleString(i18n.language);
+  const n = (v) => Number(v).toLocaleString(localeFor(i18n.language));
 
   return (
     <div className="gp-page">

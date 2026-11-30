@@ -3,6 +3,7 @@ import Modal from '../../components/admin/Modal';
 import { issueMemberActivationLink } from '../../services/supabase/memberSpace.service';
 import { buildWhatsappLink } from '../../utils/whatsapp';
 import { tr, trStrong, dateLocale } from '../../i18n/adminDict';
+import { cleanLatinName } from '../../utils/certificateNames';
 
 /**
  * رسالة واتساب بلغة العضو (لا بلغة واجهة الإدارة): يختار المسؤول اللغة. الرابط يحمل ?lang لتُفتح صفحة التفعيل بها.
@@ -47,7 +48,7 @@ export default function MemberActivationModal({ member, onClose, onIssued }) {
   };
 
   const url = issued ? `${window.location.origin}/member/activate/${issued.token}${lang === 'ar' ? '' : `?lang=${lang}`}` : '';
-  const text = issued ? fill(MESSAGES[lang][issued.existing ? 'reset' : 'activate'], { name: member.full_name, url }) : '';
+  const text = issued ? fill(MESSAGES[lang][issued.existing ? 'reset' : 'activate'], { name: (lang !== 'ar' && cleanLatinName(member.translations?.name_latin)) || member.full_name, url }) : '';
 
   const copy = async () => {
     try {

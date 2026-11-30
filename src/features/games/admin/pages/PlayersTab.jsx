@@ -11,8 +11,9 @@ import {
 import { pickName } from '../services/gamesAdmin.shared';
 import { ADJUST_NOTE_MAX, PLAYERS_PAGE_SIZE, POINTS_MAX_DELTA } from '../constants/gamesAdmin';
 import { Field, notifyError } from '../components/adminUi';
+import { localeFor } from '../../../../utils/i18nContent.js';
 
-const fmtDate = (v, lang) => (v ? new Date(v).toLocaleString(lang) : '—');
+const fmtDate = (v, lang) => (v ? new Date(v).toLocaleString(localeFor(lang)) : '—');
 const fmtDuration = (ms) => (ms == null ? '—' : `${(Number(ms) / 1000).toFixed(1)}s`);
 
 function AdjustPointsForm({ userId, onDone }) {
@@ -243,7 +244,7 @@ export default function PlayersTab() {
           <nav className="ga-pager" aria-label={t('games.admin.players.pagination')}>
             {pageWindow(page, pages).map((p, i) => (p === '…'
               ? <span key={`gap-${i}`} aria-hidden="true">…</span>
-              : <button key={p} type="button" className={`admin-btn admin-btn-sm ${p === page ? 'admin-btn-primary' : 'admin-btn-ghost'}`} aria-current={p === page ? 'page' : undefined} onClick={() => setPage(p)}>{p.toLocaleString(i18n.language)}</button>))}
+              : <button key={p} type="button" className={`admin-btn admin-btn-sm ${p === page ? 'admin-btn-primary' : 'admin-btn-ghost'}`} aria-current={p === page ? 'page' : undefined} onClick={() => setPage(p)}>{p.toLocaleString(localeFor(i18n.language))}</button>))}
           </nav>
         )}
       </div>

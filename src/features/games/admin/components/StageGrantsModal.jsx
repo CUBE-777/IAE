@@ -8,10 +8,11 @@ import { getStageStatus, grantStage, listStageGrants, revokeStageGrant } from '.
 import { pickName } from '../services/gamesAdmin.shared';
 import { ADJUST_NOTE_MAX } from '../constants/gamesAdmin';
 import { notifyError } from './adminUi';
+import { localeFor } from '../../../../utils/i18nContent.js';
 
 const fmtDate = (iso, lang) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' });
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(localeFor(lang), { year: 'numeric', month: 'short', day: 'numeric' });
 };
 
 /** حالة لاعب في مرحلة كما حسبها الخادم (قراءة فقط). */

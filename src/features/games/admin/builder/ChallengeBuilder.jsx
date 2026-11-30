@@ -11,6 +11,7 @@ import { BUILDER_TYPES, LIMITS, emptyData, emptyModel, fromVersion, toDraftData,
 import { LText } from './builderUi';
 import ChallengePreview from './ChallengePreview';
 import TypeEditor from './TypeEditors';
+import { localeFor } from '../../../../utils/i18nContent.js';
 
 /**
  * محرر التحديات (6.3). تحدٍّ جديد (challenge = null) أو قائم. الحفظ دائمًا في مسودّة إصدار؛ النشر ينتج إصدارًا جديدًا غير قابل للتعديل
@@ -339,7 +340,7 @@ export default function ChallengeBuilder({ challenge, games, defaultGameId, onCl
                 {versions.map((v) => (
                   <li key={v.id}>
                     <strong>v{v.version_no}</strong> <StatusPill status={v.status} />
-                    <span className="admin-hint">{v.published_at ? new Date(v.published_at).toLocaleString(i18n.language) : ''}{v.change_note ? ` — ${v.change_note}` : ''}</span>
+                    <span className="admin-hint">{v.published_at ? new Date(v.published_at).toLocaleString(localeFor(i18n.language)) : ''}{v.change_note ? ` — ${v.change_note}` : ''}</span>
                   </li>
                 ))}
               </ul>

@@ -18,7 +18,8 @@ import {
   fetchMembersPage, softDeleteMember, restoreMember, fetchAllMembersForExport, PAGE_SIZE,
 } from '../../services/supabase/adminMembers.service';
 
-import { tr, trStrong, dateLocale } from '../../i18n/adminDict';
+import { tr, trStrong, dateLocale, currentLang } from '../../i18n/adminDict';
+import { cleanLatinName } from '../../utils/certificateNames';
 import {
   fetchMembershipSettings, fetchPaidMemberIds, recordAnnualMembership, fetchMemberPrivate, fetchMemberMemberships, cancelMemberMembership,
 } from '../../services/supabase/membershipFlow.service';
@@ -162,7 +163,7 @@ export default function Members() {
     }
     t?.remove();
     if (ok) window.notify?.success(tr('تم تسجيل انخراط {{n}} عضوًا وإضافة الإيرادات إلى الميزانية', { n: ok }));
-    if (failed.length) window.notify?.error(tr('تعذّر تسجيل: {{names}}', { names: failed.slice(0, 5).join('، ') + (failed.length > 5 ? '…' : '') }));
+    if (failed.length) window.notify?.error(tr('تعذّر تسجيل: {{names}}', { names: failed.slice(0, 5).join(currentLang() === 'ar' ? '، ' : ', ') + (failed.length > 5 ? '…' : '') }));
     setSelected(new Map());
     setBulkOpen(false);
     setBulkBusy(false);
@@ -351,6 +352,7 @@ export default function Members() {
                       </td>
                     )}
                     <td className="admin-name-cell" data-label={tr('الاسم')}>{m.full_name}
+                      {currentLang() !== 'ar' && cleanLatinName(m.translations?.name_latin) && <span className="admin-hint" dir="ltr" lang="fr" style={{ display: 'block' }}>{cleanLatinName(m.translations.name_latin)}</span>}
                       {boardOf.has(m.id) && <> <span className="admin-badge admin-badge-approved" title={boardOf.get(m.id)}>{tr('عضو مكتب')}</span></>}
                       {!showDeleted && activation?.get(m.id) && (() => {
                         const a = activation.get(m.id);

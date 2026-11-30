@@ -7,7 +7,7 @@
 const LOCALES = { ar: 'ar-MA', fr: 'fr-FR', en: 'en-GB' };
 
 export function localeFor(lang) {
-  return LOCALES[lang] || LOCALES.ar;
+  return LOCALES[lang] || LOCALES[String(lang || '').slice(0, 2)] || LOCALES.ar;
 }
 
 export function formatDate(value, lang, opts) {

@@ -1,4 +1,5 @@
 /** أدوات عرض فقط لواجهة اللاعب. لا حساب نقاط ولا نتائج هنا: كلّها من الخادم. */
+import { localeFor } from '../../../utils/i18nContent.js';
 
 /** هل التحدي داخل نافذته الزمنية الآن؟ (للعرض؛ الخادم يفرضها عند بدء المحاولة). */
 export function isOpenNow(c, now = Date.now()) {
@@ -21,7 +22,7 @@ export function formatClock(totalSeconds) {
 export function formatDateTime(v, lang) {
   if (!v) return '—';
   const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(localeFor(lang), { dateStyle: 'medium', timeStyle: 'short' });
 }
 
 export function formatDurationMs(ms) {

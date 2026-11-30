@@ -45,6 +45,25 @@ const PATTERNS = [
   [/^ربط الحساب الإداري (.+) بفضاء المنخرطين وببطاقة المكتب$/s, "Compte administrateur $1 lié à l'espace adhérents et à la fiche du bureau", "Linked admin account $1 to the members' space and the board card"],
   [/^إضافة فئة ميزانية: (.+)$/s, "Ajout d'une catégorie budgétaire : $1", "Added budget category: $1"],
   [/^تعديل فئة ميزانية: (.+)$/s, "Modification d'une catégorie budgétaire : $1", "Updated budget category: $1"],
+  // شهادات (0064–0066): أوصاف ثابتة تُسجَّل بالعربية في القاعدة
+  [/^حفظ قالب شهادة$/, "Enregistrement d'un modèle de certificat", "Saved a certificate template"],
+  [/^إنشاء حملة شهادات$/, "Création d'une campagne de certificats", "Created a certificate campaign"],
+  [/^تعديل حملة شهادات$/, "Modification d'une campagne de certificats", "Updated a certificate campaign"],
+  [/^إضافة مستفيدين من الحضور$/, "Ajout de bénéficiaires depuis les présences", "Added recipients from attendance"],
+  [/^إضافة مستفيد$/, "Ajout d'un bénéficiaire", "Added a recipient"],
+  [/^حذف مستفيد غير مُصدَر$/, "Suppression d'un bénéficiaire non émis", "Removed a recipient not yet issued"],
+  [/^إصدار حملة شهادات$/, "Émission d'une campagne de certificats", "Issued a certificate campaign"],
+  [/^إصدار شهادات إضافية$/, "Émission de certificats supplémentaires", "Issued additional certificates"],
+  [/^إلغاء شهادة$/, "Révocation d'un certificat", "Revoked a certificate"],
+  [/^أرشفة حملة شهادات$/, "Archivage d'une campagne de certificats", "Archived a certificate campaign"],
+  [/^تقليل ظهور اسم الشهادة العام$/, "Réduction de la visibilité publique du nom sur le certificat", "Reduced the public visibility of the certificate name"],
+  [/^إعادة إصدار رمز التحقق$/, "Réémission du code de vérification", "Reissued the verification code"],
+  [/^تدوير سرّ رموز الشهادات$/, "Renouvellement du secret des codes de certificats", "Rotated the certificate code secret"],
+  [/^جدولة إرسال شهادة بالبريد$/, "Envoi d'un certificat par e-mail programmé", "Queued a certificate e-mail"],
+  [/^جدولة إرسال شهادات حملة بالبريد$/, "Envoi des certificats d'une campagne par e-mail programmé", "Queued the e-mails of a certificate campaign"],
+  [/^إعادة محاولة إرسال شهادة$/, "Nouvel essai d'envoi d'un certificat", "Retried sending a certificate"],
+  [/^إرسال شهادة بالبريد$/, "Certificat envoyé par e-mail", "Sent a certificate by e-mail"],
+  [/^فشل إرسال شهادة بالبريد$/, "Échec de l'envoi d'un certificat par e-mail", "Failed to send a certificate by e-mail"],
 ];
 
 // عبارات ثابتة أو بادئات متبوعة باسم/موسم (دوال SQL). تُطابَق من بداية النص، والباقي يُلحق كما هو.
