@@ -638,6 +638,7 @@
       },
       "recipients": {
         "heading": "Recipients",
+        "missingLatin": "{{count}} recipient(s) without a Latin name: their certificate will show the original name in this campaign. To add it: open “Edit” on the member and enter the Latin name, then remove the recipient and add them again before issuing.",
         "searchPlaceholder": "Search (name, email, number)…",
         "colName": "Name",
         "colEmail": "Email",

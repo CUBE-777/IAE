@@ -3,6 +3,14 @@
  * Généré à partir des écrans existants ; arabe = identité, donc non listé ici.
  */
 export const ADMIN_DICT = {
+ "الاسم اللاتيني غير صالح: حروف لاتينية فقط (من 2 إلى 120 حرفًا).": {
+  "fr": "Nom latin invalide : lettres latines uniquement (2 à 120 caractères).",
+  "en": "Invalid Latin name: Latin letters only (2 to 120 characters)."
+ },
+ "اختياري. يُستعمل في شهادات الحملات الفرنسية والإنجليزية؛ إن تُرك فارغًا يظهر الاسم الكامل أعلاه.": {
+  "fr": "Facultatif. Utilisé sur les certificats des campagnes en français et en anglais ; s’il est vide, le nom complet ci-dessus est utilisé.",
+  "en": "Optional. Used on French and English certificate campaigns; if left empty, the full name above is used."
+ },
  "أُرسل رابط التفعيل": {
   "fr": "Lien d'activation envoyé",
   "en": "Activation link sent"

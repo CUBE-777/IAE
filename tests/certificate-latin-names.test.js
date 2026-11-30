@@ -331,3 +331,21 @@ test('الترجمات: مفاتيح الاسم اللاتيني موجودة ف
   const ref = keys(JSON.parse(read('src/i18n/locales/ar.json'))).sort();
   for (const l of ['fr', 'en']) assert.deepEqual(keys(JSON.parse(read(`src/i18n/locales/${l}.json`))).sort(), ref, `مفاتيح ${l} ≠ ar`);
 });
+
+// ------------------------------------------------------------------ إدخال الاسم اللاتيني للأعضاء (إدارة)
+test('نموذج تعديل العضو: حقل الاسم اللاتيني اختياري، يحفظ في translations.name_latin ويُبقي بقية المفاتيح', () => {
+  const m = read('src/pages/admin/MemberFormModal.jsx');
+  assert.match(m, /name="name_latin"[^>]*dir="ltr"/);
+  assert.doesNotMatch(m, /name="name_latin"[^>]*required/);
+  assert.match(m, /cleanLatinName\(latinRaw\)/);
+  assert.match(m, /const nextTr = \{ \.\.\.prevTr \};/);            // لا نمسح fr/en ولا غيرها
+  assert.match(m, /if \(latinClean\) nextTr\.name_latin = latinClean; else delete nextTr\.name_latin;/);
+  assert.match(m, /\(isEdit \? 'translations' in member : !!latinClean\)/); // لا إرسال إن لم يوجد العمود/لا تغيير
+  assert.match(read('src/services/supabase/adminMembers.service.js'), /PROFILE_COLS = \[[^\]]*'translations'\]/);
+});
+test('حملة fr/en: تنبيه للمستفيدين بلا اسم لاتيني (للمدير وفي المسودة فقط)، بمفتاح في اللغات الثلاث', () => {
+  const s = read('src/pages/admin/CertificateCampaignDetail.jsx');
+  assert.match(s, /campaign\.language !== 'ar' \? pending\.filter\(\(r\) => !r\.display_name_latin\)\.length : 0/);
+  assert.match(s, /canManage && isDraft && missingLatin > 0/);
+  for (const l of ['ar', 'fr', 'en']) assert.match(JSON.parse(read(`src/i18n/locales/${l}.json`)).admin.certificates.recipients.missingLatin, /\{\{count\}\}/);
+});

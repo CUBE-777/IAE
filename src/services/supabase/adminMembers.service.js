@@ -5,7 +5,7 @@ const PAGE_SIZE = 15;
 export { PAGE_SIZE };
 
 // أعمدة الملف العام (migration 0010). إن لم تُشغَّل بعد، نحفظ بدونها بدل أن يفشل الحفظ كله.
-const PROFILE_COLS = ['public_bio', 'study_path', 'socials', 'extra'];
+const PROFILE_COLS = ['public_bio', 'study_path', 'socials', 'extra', 'translations'];
 // عمود موافقة الظهور (migration 0030): إن لم يُشغَّل بعد نحفظ بدونه بصمت، فلا يفشل الحفظ العادي.
 const DIRECTORY_COL = 'show_in_directory';
 const isMissingColumn = (e) => !!e && (e.code === 'PGRST204' || e.code === '42703');

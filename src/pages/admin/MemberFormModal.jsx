@@ -5,10 +5,11 @@ import { createMember, updateMember } from '../../services/supabase/adminMembers
 import { SOCIAL_PLATFORMS, isKnownPlatform, normalizeSocialUrl } from '../../constants/socialPlatforms';
 
 import { tr } from '../../i18n/adminDict';
+import { cleanLatinName, LATIN_NAME_MAX } from '../../utils/certificateNames';
 const MAX_EXTRA_ITEMS = 8;
 
 const emptyForm = {
-  full_name: '', university: '', promotion: '', track: '', profession: '', city: '', email: '', phone: '', status: 'active', bio: '',
+  full_name: '', name_latin: '', university: '', promotion: '', track: '', profession: '', city: '', email: '', phone: '', status: 'active', bio: '',
   public_bio: '', study_path: '', socials: {},
   show_in_directory: true, // الإضافة اليدوية من الإدارة: ظاهر افتراضيًا (المسؤول يتحمل قرار النشر)
 };
@@ -19,6 +20,7 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
     member
       ? {
           full_name: member.full_name || '',
+          name_latin: (member.translations && typeof member.translations === 'object' && typeof member.translations.name_latin === 'string') ? member.translations.name_latin : '',
           university: member.university || '',
           promotion: member.promotion || '',
           track: member.track || '',
@@ -54,6 +56,13 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
     e.preventDefault();
     if (!values.full_name.trim()) {
       window.notify?.error(tr('الاسم الكامل مطلوب'));
+      return;
+    }
+    // الاسم اللاتيني (اختياري): يُحفظ في translations.name_latin ويُستعمل في الواجهة الفرنسية/الإنجليزية وفي شهادات الحملات الفرنسية/الإنجليزية
+    const latinRaw = values.name_latin.trim();
+    const latinClean = latinRaw ? cleanLatinName(latinRaw) : null;
+    if (latinRaw && !latinClean) {
+      window.notify?.error(tr('الاسم اللاتيني غير صالح: حروف لاتينية فقط (من 2 إلى 120 حرفًا).'));
       return;
     }
     // الروابط: كل رابط غير فارغ يجب أن يكون رابط http/https صالحًا، ويُحفظ منظَّفًا.
@@ -113,6 +122,14 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
     Object.keys(profile).forEach((k) => {
       if (columnsExist || filled[k]) payload[k] = profile[k];
     });
+    // translations: نحافظ على بقية المفاتيح (fr/en…) ونغيّر name_latin وحده؛ نرسلها فقط عند وجود تغيير فعلي أو قيمة جديدة
+    const prevTr = (member && member.translations && typeof member.translations === 'object' && !Array.isArray(member.translations)) ? member.translations : {};
+    const prevLatin = typeof prevTr.name_latin === 'string' ? prevTr.name_latin : '';
+    if ((latinClean || '') !== prevLatin.trim() && (isEdit ? 'translations' in member : !!latinClean)) {
+      const nextTr = { ...prevTr };
+      if (latinClean) nextTr.name_latin = latinClean; else delete nextTr.name_latin;
+      payload.translations = nextTr;
+    }
     const loadingToast = window.notify?.loading(isEdit ? tr('جاري حفظ التعديلات...') : tr('جاري إضافة العضو...'));
     try {
       if (photoFile) {
@@ -146,6 +163,11 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
         <div className="admin-form-group">
           <label htmlFor="f_full_name">{tr('الاسم الكامل *')}</label>
           <input id="f_full_name" name="full_name" className="admin-input" required value={values.full_name} onChange={handleChange} />
+        </div>
+        <div className="admin-form-group">
+          <label htmlFor="f_name_latin">{tr('الاسم بالحروف اللاتينية (يظهر في الفرنسية والإنجليزية)')}</label>
+          <input id="f_name_latin" name="name_latin" className="admin-input" dir="ltr" lang="fr" maxLength={LATIN_NAME_MAX} autoComplete="off" placeholder={tr('مثال: Mohamed El Alaoui')} value={values.name_latin} onChange={handleChange} aria-describedby="f_name_latin_hint" />
+          <p id="f_name_latin_hint" className="admin-hint">{tr('اختياري. يُستعمل في شهادات الحملات الفرنسية والإنجليزية؛ إن تُرك فارغًا يظهر الاسم الكامل أعلاه.')}</p>
         </div>
         <div className="admin-form-group">
           <label htmlFor="f_photo">{tr('الصورة الشخصية')}</label>

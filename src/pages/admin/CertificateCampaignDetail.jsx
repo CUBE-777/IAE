@@ -66,6 +66,8 @@ export default function CertificateCampaignDetail({ id, canManage, onBack }) {
   }, [campaign, t]);
 
   const pending = useMemo(() => (recipients || []).filter((r) => r.status === 'pending'), [recipients]);
+  // حملة fr/en: مستفيدون بلا اسم لاتيني ستظهر شهاداتهم بالاسم الأصلي (الـ snapshot ثابت بعد الإضافة)
+  const missingLatin = useMemo(() => (campaign && campaign.language !== 'ar' ? pending.filter((r) => !r.display_name_latin).length : 0), [campaign, pending]);
   const issuedCount = (recipients || []).length - pending.length;
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -187,6 +189,9 @@ export default function CertificateCampaignDetail({ id, canManage, onBack }) {
 
       <div className="admin-panel">
         <h2>{t('admin.certificates.recipients.heading')}</h2>
+        {canManage && isDraft && missingLatin > 0 && (
+          <div className="admin-state-box" role="status">{t('admin.certificates.recipients.missingLatin', { count: missingLatin })}</div>
+        )}
 
         {canManage && !archived && (
           <div className="admin-quick-actions">

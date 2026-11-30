@@ -638,6 +638,7 @@
       },
       "recipients": {
         "heading": "Bénéficiaires",
+        "missingLatin": "{{count}} bénéficiaire(s) sans nom latin : leur certificat affichera le nom d’origine dans cette campagne. Pour l’ajouter : ouvrez « Modifier » sur le membre et saisissez le nom latin, puis retirez le bénéficiaire et ajoutez-le à nouveau avant l’émission.",
         "searchPlaceholder": "Rechercher (nom, e-mail, numéro)…",
         "colName": "Nom",
         "colEmail": "E-mail",
