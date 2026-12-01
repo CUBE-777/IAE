@@ -42,6 +42,38 @@ export const SAMPLE = {
 
 export const dirOf = (lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 
+/**
+ * عائلة الخط حسب لغة الشهادة: العربية تبدأ بخط IBM Plex Sans Arabic المحمَّل فعلًا في الموقع (فلا يتغيّر شكلها حسب نظام جهاز المسؤول
+ * كما كان مع Georgia/Times)؛ المفتاح mono يبقى كما هو لأن محتواه رقم لاتيني. اللغتان الفرنسية والإنجليزية بلا أي تغيير.
+ */
+export function fontFamilyFor(fontKey, lang) {
+  const key = Object.prototype.hasOwnProperty.call(FONTS, fontKey) ? fontKey : 'sans';
+  if (lang === 'ar' && (key === 'serif' || key === 'sans')) return FONTS.arabic;
+  return FONTS[key];
+}
+
+/** تجزئة نص بمتغيّراته: [{ value, isVar }]. المتغيّر المجهول يبقى {{name}} كما في interpolate؛ والقيمة الفارغة تختفي. */
+export function variableParts(text, data) {
+  const out = [];
+  const src = String(text || '');
+  const re = /\{\{(\w+)\}\}/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    if (m.index > last) out.push({ value: src.slice(last, m.index), isVar: false });
+    if (m[1] in data) {
+      const v = String(data[m[1]] ?? '');
+      if (v) out.push({ value: v, isVar: true });
+    } else out.push({ value: m[0], isVar: false });
+    last = m.index + m[0].length;
+  }
+  if (last < src.length) out.push({ value: src.slice(last), isVar: false });
+  return out;
+}
+
+/** الاسم يفضّل سطرًا واحدًا (يُصغَّر قبل أن يلتفّ) */
+export const prefersOneLine = (text) => /\{\{recipient_name\}\}/.test(String(text || ''));
+
 // ------------------------------------------------------------------ أدوات صغيرة
 
 export const uid = () => `e${Math.random().toString(36).slice(2, 9)}`;
@@ -196,7 +228,7 @@ const line = (x, y, w, o = {}) => newShape('line', { x, y, w, h: 0.8, ...o });
 
 const BODY = L(
   'Pour sa participation à « {{activity_title}} » le {{activity_date}}.',
-  'تقديرًا لمشاركته في «{{activity_title}}» بتاريخ {{activity_date}}.',
+  'تقديرًا للمشاركة في «{{activity_title}}» بتاريخ {{activity_date}}.', // صياغة محايدة للجنس (الشهادة تُمنح لأعضاء وعضوات)
   'In recognition of participation in "{{activity_title}}" on {{activity_date}}.',
 );
 const AWARDED = L('Décerné à', 'تُمنح إلى', 'Awarded to');
@@ -230,8 +262,9 @@ export function presetDesign(style, existing = {}) {
   } else if (style === 'premium') {
     bg = navy;
     els = [
-      rect(8, 8, 281, 194, { stroke: gold, strokeWidth: 1.2 }),
-      rect(13, 13, 271, 184, { stroke: gold, strokeWidth: 0.3 }),
+      // إطاران ذهبيان فقط على الخلفية الكحلية (بلا تعبئة: كانت التعبئة الافتراضية الفاتحة تخفي النصوص البيضاء)
+      rect(8, 8, 281, 194, { fill: 'transparent', stroke: gold, strokeWidth: 1.2 }),
+      rect(13, 13, 271, 184, { fill: 'transparent', stroke: gold, strokeWidth: 0.3 }),
       t(30, 30, 237, 20, TITLE, { font: 'serif', size: 40, bold: true, color: gold }),
       line(108, 56, 81, { fill: gold }),
       t(30, 66, 237, 8, AWARDED, { font: 'serif', size: 12, italic: true, color: silver }),

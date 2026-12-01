@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { PAGE_W, PAGE_H, FONTS, dirOf, textOf, interpolate } from '../../pages/admin/certificateDesign';
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { PAGE_W, PAGE_H, FONTS, dirOf, textOf, fontFamilyFor, variableParts, prefersOneLine } from '../../pages/admin/certificateDesign';
 import { qrSvgPath } from '../../utils/qr';
 import { QR_DARK, QR_LIGHT } from '../member/QrImage';
 import '../../styles/certificate-designer.css';
@@ -24,24 +24,85 @@ function QrSvg({ text }) {
  * vars: قيم المتغيّرات ({} = عرض {{var}} خامًا في التحرير؛ SAMPLE في المعاينة؛ قيم الشهادة الحقيقية في PDF).
  * qr: undefined = مساحة محجوزة (المصمّم) | { text } = QR حقيقي | { blank: true } = مربع أبيض (يُرسم QR المتجهي فوقه في PDF).
  */
+/** أقل نسبة لتصغير النص عند الازدحام (لا نصغّر أكثر من ذلك حتى لا تضيع القراءة) */
+const FIT_MIN_RATIO = 0.5;
+const ONE_LINE_MIN_RATIO = 0.5;
+
+/**
+ * نص يتكيّف مع مربعه: لا يتغيّر شيء إن كان النص يتّسع (التصاميم الحالية كما هي)، وإلا يُصغَّر تدريجيًا.
+ * الاسم (وكل نص يحوي {{recipient_name}}) يفضّل سطرًا واحدًا: يُصغَّر حتى 50% قبل أن يُسمح له بالالتفاف إلى سطرين (وتبقى 50% حدًّا أدنى).
+ * القياس مباشر على عنصر DOM (بلا state) ويُعاد بعد تحميل الخطوط، فيطابق ما يلتقطه PDF.
+ */
+function FitText({ className, dir, lang, style, sizePx, oneLine, boxKey, children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node || !(sizePx > 0)) return undefined;
+    let alive = true;
+    const over = (slack) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight * slack + 1;
+    const fit = () => {
+      if (!alive) return;
+      node.style.whiteSpace = '';
+      node.style.fontSize = `${sizePx}px`;
+      // الاسم الملتفّ إلى سطرين يُعتبر «لا يتّسع» حتى لو دخل الهامش الرأسي، فيُجرَّب سطر واحد أصغر أولًا
+      const wraps = oneLine && node.scrollHeight > sizePx * 1.25 * 1.5;
+      if (!over(1.2) && !wraps) return; // يتّسع: لا تغيير
+      let size = sizePx;
+      if (oneLine) {
+        node.style.whiteSpace = 'nowrap';
+        while (size > sizePx * ONE_LINE_MIN_RATIO && node.scrollWidth > node.clientWidth + 1) {
+          size = Math.max(sizePx * ONE_LINE_MIN_RATIO, size * 0.97);
+          node.style.fontSize = `${size}px`;
+        }
+        if (node.scrollWidth <= node.clientWidth + 1) return; // سطر واحد بعد التصغير
+        node.style.whiteSpace = ''; // لا يتّسع في سطر: التفاف إلى سطرين، ونبدأ من الحجم الأصلي
+        size = sizePx;
+        node.style.fontSize = `${size}px`;
+      }
+      while (size > sizePx * FIT_MIN_RATIO && over(1.2)) {
+        size = Math.max(sizePx * FIT_MIN_RATIO, size * 0.97);
+        node.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    const ready = document.fonts?.ready;
+    if (ready && typeof ready.then === 'function') ready.then(fit, () => {});
+    return () => { alive = false; };
+  }, [sizePx, oneLine, boxKey, lang, children]);
+  // .cd-text حاوية flex عمودية: كل ابن مباشر يصير عنصرًا مستقلًا، فنلفّ النص والـ <bdi> في عنصر واحد ليبقى في سطر واحد
+  return <div ref={ref} className={className} dir={dir} lang={lang} style={style}><span style={{ display: 'block' }}>{children}</span></div>;
+}
+
+/** يستبدل {{var}} بقيمها داخل <bdi> فيُعزل اتجاه كل قيمة (اسم لاتيني داخل جملة عربية وبالعكس) فلا تتبعثر علامات الترقيم والأرقام */
+function renderVars(text, vars) {
+  return variableParts(text, vars || {}).map((part, i) => (part.isVar ? <bdi key={i}>{part.value}</bdi> : part.value));
+}
+
 export function ElementBody({ el, lang, vars, scale, qr }) {
   if (el.type === 'text') {
-    const content = interpolate(textOf(el, lang), vars || {});
+    const raw = textOf(el, lang);
     return (
-      <div
+      <FitText
         className="cd-text"
         dir={dirOf(lang)}
+        lang={lang}
+        sizePx={el.size * PT_MM * scale}
+        oneLine={prefersOneLine(raw)}
+        boxKey={`${el.w}x${el.h}x${raw}x${scale}`}
         style={{
-          fontFamily: FONTS[el.font] || FONTS.sans,
+          fontFamily: fontFamilyFor(el.font, lang),
           fontSize: `${el.size * PT_MM * scale}px`,
           color: el.color,
           textAlign: el.align,
           fontWeight: el.bold ? 700 : 400,
-          fontStyle: el.italic ? 'italic' : 'normal',
+          // الخط المائل لا يصحّ للعربية (يشوّه الاتصال بين الحروف)
+          fontStyle: el.italic && lang !== 'ar' ? 'italic' : 'normal',
+          // توازن السطرين فلا تبقى كلمة يتيمة (يتجاهله المتصفح القديم دون ضرر)
+          ...(prefersOneLine(raw) ? { textWrap: 'balance' } : {}),
         }}
       >
-        {content}
-      </div>
+        {renderVars(raw, vars)}
+      </FitText>
     );
   }
   if (el.type === 'image') {
