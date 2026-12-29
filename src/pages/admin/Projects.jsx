@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AdminLayout from '../../layouts/AdminLayout';
+import StateBox from '../../components/admin/StateBox';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import ProjectFormModal from './ProjectFormModal';
@@ -73,7 +74,7 @@ export default function Projects() {
       />
 
       <div className="admin-panel">
-        {rows === null && !error && <div className="admin-state-box" role="status">{tr('جاري التحميل...')}</div>}
+        {rows === null && !error && <StateBox state="loading" />}
         {error && (
           <div className="admin-state-box admin-state-error" role="alert">
             <span>{tr('تعذر تحميل المشاريع.')}</span>

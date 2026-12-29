@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import AdminLayout from '../../layouts/AdminLayout';
+import StateBox from '../../components/admin/StateBox';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import MemberDetailsModal from './MemberDetailsModal';
@@ -344,8 +345,8 @@ export default function Members() {
           )}
         </div>
 
-        {rows === null && !error && <div className="admin-state-box">{tr('جاري التحميل...')}</div>}
-        {error && <div className="admin-state-box">{tr('تعذر تحميل الأعضاء.')}</div>}
+        {rows === null && !error && <StateBox state="loading" />}
+        {error && <StateBox state="error" errorText={tr('تعذر تحميل الأعضاء.')} onRetry={load} />}
         {rows && rows.length === 0 && <div className="admin-state-box">{tr('لا يوجد أعضاء مطابقون.')}</div>}
         {rows && rows.length > 0 && (
           <div className="admin-table-wrap">

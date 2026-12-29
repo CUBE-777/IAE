@@ -6,7 +6,15 @@ import { useTranslation } from 'react-i18next';
  */
 export default function StateBox({ state, emptyText, errorText, onRetry }) {
   const { t } = useTranslation();
-  if (state === 'loading') return <div className="admin-state-box" role="status">{t('admin.common.loading')}</div>;
+  if (state === 'loading') {
+    return (
+      <div className="admin-skeleton" role="status" aria-label={t('admin.common.loading')}>
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </div>
+    );
+  }
   if (state === 'error') {
     return (
       <div className="admin-state-box admin-state-error" role="alert">

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import AdminLayout from '../../layouts/AdminLayout';
+import CopyText from '../../components/admin/CopyText';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import MembershipDocs from '../../components/admin/MembershipDocs';
@@ -310,8 +311,8 @@ export default function Requests() {
                 {visibleRows.map((r) => (
                   <tr key={r.id}>
                     <td data-label={t('admin.requests.colName')}>{r.full_name}</td>
-                    <td data-label={t('admin.requests.colEmail')}>{r.email}</td>
-                    <td data-label={t('admin.requests.colPhone')}>{FIELD(r.phone)}</td>
+                    <td data-label={t('admin.requests.colEmail')}><CopyText value={r.email} /></td>
+                    <td data-label={t('admin.requests.colPhone')}><CopyText value={r.phone} /></td>
                     <td data-label={t('admin.requests.colPromotion')}>{FIELD(r.promotion)}</td>
                     <td data-label={t('admin.requests.colCity')}>{FIELD(r.city)}</td>
                     {tab !== 'renewals' && <td data-label={t('admin.requests.colDate')}>{formatDate(r.created_at, i18n.language)}</td>}

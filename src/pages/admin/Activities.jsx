@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AdminLayout from '../../layouts/AdminLayout';
+import StateBox from '../../components/admin/StateBox';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import { useAuth } from '../../app/providers/AuthProvider';
@@ -90,8 +91,8 @@ export default function Activities() {
       />
 
       <div className="admin-panel">
-        {rows === null && !error && <div className="admin-state-box">{tr('جاري التحميل...')}</div>}
-        {error && <div className="admin-state-box">{tr('تعذر تحميل الأنشطة.')}</div>}
+        {rows === null && !error && <StateBox state="loading" />}
+        {error && <StateBox state="error" errorText={tr('تعذر تحميل الأنشطة.')} onRetry={load} />}
         {rows && rows.length === 0 && <div className="admin-state-box">{tr('لا توجد أنشطة بعد.')}</div>}
         {rows && rows.length > 0 && (
           <div className="admin-table-wrap">

@@ -6,6 +6,7 @@ import AdminLayout from '../../layouts/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import StatusBadge from '../../components/admin/StatusBadge';
 import StateBox from '../../components/admin/StateBox';
+import CopyText from '../../components/admin/CopyText';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { isReadOnlyRole } from '../../constants/roles';
 import { fetchDashboardStats, fetchRecentMembershipRequests, fetchRecentAuditLogs } from '../../services/supabase/dashboard.service';
@@ -138,7 +139,7 @@ export default function Dashboard() {
                 {requests.map((r) => (
                   <tr key={r.id}>
                     <td data-label={t('admin.dashboard.colName')}>{r.full_name}</td>
-                    <td data-label={t('admin.dashboard.colEmail')} dir="ltr">{r.email}</td>
+                    <td data-label={t('admin.dashboard.colEmail')} ><CopyText value={r.email} /></td>
                     <td data-label={t('admin.dashboard.colStatus')}><StatusBadge status={r.status} /></td>
                     <td data-label={t('admin.dashboard.colDate')}>{new Date(r.created_at).toLocaleDateString(locale)}</td>
                   </tr>

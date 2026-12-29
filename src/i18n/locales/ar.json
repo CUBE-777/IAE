@@ -418,6 +418,9 @@
       "consultant": "مستشار"
     },
     "common": {
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "copyFailed": "تعذر النسخ",
       "edit": "تعديل",
       "delete": "حذف",
       "cancel": "إلغاء",

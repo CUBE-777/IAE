@@ -418,6 +418,9 @@
       "consultant": "Consultant"
     },
     "common": {
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyFailed": "Copie impossible",
       "edit": "Modifier",
       "delete": "Supprimer",
       "cancel": "Annuler",
