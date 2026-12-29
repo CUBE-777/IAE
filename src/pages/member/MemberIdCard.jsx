@@ -8,6 +8,7 @@ import MembershipBadge from '../../components/member/MembershipBadge';
 import { useMemberCardToken } from '../../hooks/useMemberCardToken';
 import { useMyMembershipStatus } from '../../hooks/useMyMembershipStatus';
 import QrImage from '../../components/member/QrImage';
+import MyMembershipCard from '../../components/membershipCards/MyMembershipCard';
 import MemberAttendanceCards from '../../components/member/MemberAttendanceCards';
 import { verifyUrl } from '../../utils/memberCardToken';
 import { localeFor } from '../../utils/i18nContent';
@@ -168,6 +169,8 @@ export default function MemberIdCard() {
           <p className="mf-hint">{t('member.id.howTo')}</p>
           <p className="mf-hint">{t('member.id.privacy')}</p>
         </section>
+
+        <MyMembershipCard />
 
         <MemberAttendanceCards member={member} />
 

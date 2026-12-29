@@ -77,7 +77,7 @@ test('تطابق JS مع SQL: التعبير النمطي ونطاق الطول 
 test('الترقيم: 0068 هي الأحدث، بلا تكرار، ومعها ملف الرجوع', () => {
   const nums = fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((x) => /^\d{4}_.*\.sql$/.test(x)).map((x) => x.slice(0, 4)).sort();
   assert.equal(new Set(nums).size, nums.length, 'أرقام مكرّرة');
-  assert.equal(nums[nums.length - 1], '0068');
+  assert.equal(nums.filter((n) => n < '0069').pop(), '0068'); // 0069 = بطاقات العضوية، مستقلة عن الشهادات
   assert.ok(fs.existsSync(new URL('../supabase/rollback/0068_certificate_latin_names_down.sql', import.meta.url)));
 });
 

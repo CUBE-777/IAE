@@ -1,4 +1,4 @@
-import { ROLES_MEMBERS, ROLES_REQUESTS, ROLES_CONTENT_VIEW, ROLES_PROJECTS, ROLES_INTERNAL_FILES_VIEW, ROLES_BUDGET, ROLES_SUPER, ROLES_CERT_REVIEW } from './roles.js'; // امتداد .js صريح ليستورده node:test أيضًا
+import { ROLES_MEMBERS, ROLES_REQUESTS, ROLES_CONTENT_VIEW, ROLES_PROJECTS, ROLES_INTERNAL_FILES_VIEW, ROLES_BUDGET, ROLES_SUPER, ROLES_CERT_REVIEW, ROLES_MEMBER_SYSTEM } from './roles.js'; // امتداد .js صريح ليستورده node:test أيضًا
 
 /**
  * src/constants/adminNav.js
@@ -9,6 +9,7 @@ export const ADMIN_NAV = [
   { key: 'dashboard', labelKey: 'dashboard', label: 'لوحة القيادة', href: '/admin/dashboard', icon: 'layout-dashboard', roles: [] },
   { sectionKey: 'sectionMembers', section: 'إدارة الأعضاء' },
   { key: 'members', labelKey: 'members', label: 'جميع الأعضاء', href: '/admin/members', icon: 'users', roles: ROLES_MEMBERS },
+  { key: 'membershipCards', labelKey: 'membershipCards', label: 'بطاقات العضوية', href: '/admin/membership-cards', icon: 'id-card', roles: ROLES_MEMBER_SYSTEM },
   { key: 'requests', labelKey: 'requests', label: 'طلبات الانخراط', href: '/admin/requests', icon: 'user-plus', roles: ROLES_REQUESTS },
   { key: 'peopleCards', labelKey: 'peopleCards', label: 'تخصيص البطاقات', href: '/admin/people-cards', icon: 'layout-grid', roles: ROLES_CONTENT_VIEW },
   { key: 'board', labelKey: 'board', label: 'أعضاء المكتب', href: '/admin/board', icon: 'shield', roles: ROLES_CONTENT_VIEW },

@@ -1,0 +1,39 @@
+/* بطاقات العضوية: المحرر والمعرض ومعاينة الطباعة. تعتمد متغيرات اللوحة مع بدائل لفضاء العضو */
+.mc-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 12px 0; }
+.mc-toolbar label, .mc-panel label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+.mc-toolbar input, .mc-toolbar select, .mc-panel input:not([type='checkbox']), .mc-panel select, .mc-panel textarea {
+  font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--admin-border, #ccd6e8);
+  background: var(--admin-surface, #fff); color: var(--admin-text, #10213f); max-width: 100%;
+}
+.mc-panel input[type='color'] { width: 48px; height: 32px; padding: 2px; }
+.mc-toolbar label.mc-check, .mc-panel label.mc-check, .mc-check { flex-direction: row; display: flex; gap: 8px; align-items: center; }
+.mc-canvas { display: block; width: 100%; aspect-ratio: 85.6 / 53.98; border-radius: 3.6%; box-shadow: 0 4px 16px rgba(6, 26, 58, 0.25); }
+.mc-gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+.mc-gallery .mc-check { margin-top: 8px; }
+.mc-notice { padding: 8px 12px; border-radius: 8px; background: var(--admin-accent-soft, #e6f0fb); }
+.mc-hint { font-size: 0.82rem; color: var(--admin-text-muted, #55668a); }
+.mc-editor-grid, .mc-export { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.mc-export { grid-template-columns: 320px minmax(0, 1fr); }
+.mc-stage-scroll { overflow: auto; padding: 8px; }
+.mc-stage { position: relative; margin-inline: auto; touch-action: none; }
+.mc-stage .mc-canvas { border-radius: 0; }
+.mc-handle { position: absolute; cursor: move; touch-action: none; }
+.mc-handle:hover { outline: 1px dashed #9fc4f2; }
+.mc-handle.selected, .mc-handle:focus-visible { outline: 2px solid #ffb020; }
+.mc-resize { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #ffb020; border-radius: 3px; cursor: nwse-resize; }
+.mc-panel fieldset { border: 1px solid var(--admin-border, #ccd6e8); border-radius: 12px; margin: 0 0 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mc-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mc-nums input { width: 100%; }
+.mc-color { display: flex; gap: 8px; align-items: center; }
+.mc-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
+.mc-list li { display: flex; gap: 8px; align-items: center; }
+.mc-list button { background: none; border: 0; color: inherit; font: inherit; padding: 3px 6px; cursor: pointer; text-align: start; border-radius: 6px; }
+.mc-list button[aria-pressed='true'] { background: var(--admin-accent-soft, #e6f0fb); }
+.mc-sheet { position: relative; width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--admin-border, #ccd6e8); }
+.mc-sheet-card { position: absolute; }
+.mc-sheet-card .mc-canvas { border-radius: 0; box-shadow: none; }
+.mc-faces, .mc-my-faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin: 12px 0; }
+.mc-history { overflow-x: auto; }
+.mc-history table { width: 100%; border-collapse: collapse; }
+.mc-history th, .mc-history td { padding: 8px; border-bottom: 1px solid var(--admin-border, #ccd6e8); text-align: start; }
+@media (max-width: 980px) { .mc-editor-grid, .mc-export { grid-template-columns: minmax(0, 1fr); } }

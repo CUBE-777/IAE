@@ -120,6 +120,21 @@ export const AUDIT_ACTIONS = {
   "fr": "Invitation supprimée",
   "en": "Invitation deleted"
  },
+ "ADMIN_EXPORTED_CARDS": {
+  "ar": "تصدير بطاقات العضوية",
+  "fr": "Export de cartes de membre",
+  "en": "Exported membership cards"
+ },
+ "ADMIN_SAVED_CARD_DESIGN": {
+  "ar": "حفظ تصميم بطاقة العضوية",
+  "fr": "Modèle de carte enregistré",
+  "en": "Saved card design"
+ },
+ "ADMIN_RESET_CARD_DESIGN": {
+  "ar": "استعادة تصميم بطاقة العضوية",
+  "fr": "Modèle de carte réinitialisé",
+  "en": "Reset card design"
+ },
  "ADMIN_DELETED_MEMBER": {
   "ar": "حذف عضو",
   "fr": "Membre supprimé",

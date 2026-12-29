@@ -60,6 +60,6 @@ test('CertificatePage: نص يتكيّف مع مربعه، قيم معزولة �
 });
 test('لا تغيير في بيانات الشهادة ولا في قوالب القاعدة (تعديلات عرض فقط)', () => {
   assert.doesNotMatch(read('src/utils/certificateRender.js'), /FitText|bdi/);
-  const mig = fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((f) => /^\d{4}_/.test(f)).sort();
+  const mig = fs.readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((f) => /^\d{4}_/.test(f) && f < '0069').sort(); // 0069+ لا تخص الشهادات
   assert.equal(mig[mig.length - 1], '0068_certificate_latin_names.sql');
 });

@@ -3,7 +3,7 @@ import { createBrowserRouter, Navigate, Outlet, useLocation } from 'react-router
 import Home from '../../pages/public/Home';
 import ProtectedRoute from '../../components/admin/ProtectedRoute';
 import RouteError from '../../components/common/RouteError';
-import { ROLES_MEMBERS, ROLES_REQUESTS, ROLES_CONTENT_VIEW, ROLES_PROJECTS, ROLES_INTERNAL_FILES_VIEW, ROLES_BUDGET, ROLES_SUPER, ROLES_CERT_REVIEW } from '../../constants/roles';
+import { ROLES_MEMBERS, ROLES_REQUESTS, ROLES_CONTENT_VIEW, ROLES_PROJECTS, ROLES_INTERNAL_FILES_VIEW, ROLES_BUDGET, ROLES_SUPER, ROLES_CERT_REVIEW, ROLES_MEMBER_SYSTEM } from '../../constants/roles';
 import { GAMES_BASE_PATH } from '../../features/games/constants/games';
 import PageLoader from '../../components/common/PageLoader';
 import { useAdminPwa } from '../../hooks/useAdminPwa';
@@ -50,6 +50,7 @@ const Login = lazy(() => import('../../pages/admin/Login'));
 const Dashboard = lazy(() => import('../../pages/admin/Dashboard'));
 const Requests = lazy(() => import('../../pages/admin/Requests'));
 const AdminMembers = lazy(() => import('../../pages/admin/Members'));
+const MembershipCards = lazy(() => import('../../pages/admin/MembershipCards'));
 const PeopleCards = lazy(() => import('../../pages/admin/PeopleCards'));
 const AdminBoard = lazy(() => import('../../pages/admin/Board'));
 const BoardBadges = lazy(() => import('../../pages/admin/BoardBadges'));
@@ -165,6 +166,8 @@ export const router = createBrowserRouter([
       { path: '/admin/login', element: <Login /> },
       { path: '/admin/dashboard', element: protectedAdmin([], <Dashboard />) },
       { path: '/admin/members', element: protectedAdmin(ROLES_MEMBERS, <AdminMembers />) },
+      // بطاقات العضوية المطبوعة (0069): الحدّ الفعلي can_manage_member_system() داخل الدوال
+      { path: '/admin/membership-cards', element: protectedAdmin(ROLES_MEMBER_SYSTEM, <MembershipCards />) },
       { path: '/admin/requests', element: protectedAdmin(ROLES_REQUESTS, <Requests />) },
       { path: '/admin/people-cards', element: protectedAdmin(ROLES_CONTENT_VIEW, <PeopleCards />) },
       { path: '/admin/board', element: protectedAdmin(ROLES_CONTENT_VIEW, <AdminBoard />) },
