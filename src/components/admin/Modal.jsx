@@ -10,7 +10,7 @@ const FOCUSABLE =
  * Escape والنقر خارج النافذة، حبس التركيز (Tab) وإعادته لعنصر الفتح، قفل تمرير
  * الصفحة، وتمرير داخلي عند طول المحتوى (CSS: max-height + overflow).
  */
-export default function Modal({ children, onClose, wide = false }) {
+export default function Modal({ children, onClose, wide = false, className = '' }) {
   const { t } = useTranslation();
   const boxRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -72,7 +72,7 @@ export default function Modal({ children, onClose, wide = false }) {
       }}
     >
       <div
-        className={`admin-modal-box${wide ? ' admin-modal-wide' : ''}`}
+        className={`admin-modal-box${wide ? ' admin-modal-wide' : ''}${className ? ` ${className}` : ''}`}
         ref={boxRef}
         role="dialog"
         aria-modal="true"

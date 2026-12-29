@@ -2966,5 +2966,85 @@ export const ADMIN_DICT = {
 "عند الطباعة اختر الحجم الفعلي (100%).": {
  "fr": "À l’impression, choisissez la taille réelle (100 %).",
  "en": "When printing, choose actual size (100%)."
+},
+"محذوف": {
+ "fr": "Supprimé",
+ "en": "Deleted"
+},
+"تاريخ الانضمام": {
+ "fr": "Date d’adhésion",
+ "en": "Join date"
+},
+"تاريخ التسجيل": {
+ "fr": "Date d’inscription",
+ "en": "Registration date"
+},
+"تسجيل انخراط": {
+ "fr": "Adhésion enregistrée",
+ "en": "Membership recorded"
+},
+"حذف العضو": {
+ "fr": "Suppression du membre",
+ "en": "Member deleted"
+},
+"المعلومات الشخصية": {
+ "fr": "Informations personnelles",
+ "en": "Personal information"
+},
+"المعلومات الأكاديمية": {
+ "fr": "Informations académiques",
+ "en": "Academic information"
+},
+"معلومات الاتصال": {
+ "fr": "Contact",
+ "en": "Contact details"
+},
+"معلومات العضوية": {
+ "fr": "Adhésion",
+ "en": "Membership"
+},
+"العمر": {
+ "fr": "Âge",
+ "en": "Age"
+},
+"ملاحظات داخلية": {
+ "fr": "Notes internes",
+ "en": "Internal notes"
+},
+"المؤسسة": {
+ "fr": "Établissement",
+ "en": "Institution"
+},
+"الموسم الدراسي": {
+ "fr": "Année universitaire",
+ "en": "Academic year"
+},
+"حالة الانخراط": {
+ "fr": "Statut d’adhésion",
+ "en": "Membership status"
+},
+"حالة الأداء": {
+ "fr": "Paiement",
+ "en": "Payment"
+},
+"تاريخ الانخراط": {
+ "fr": "Date de paiement",
+ "en": "Payment date"
+},
+"الظهور للعامة": {
+ "fr": "Visible au public",
+ "en": "Publicly visible"
+},
+"سجل العضو": {
+ "fr": "Historique du membre",
+ "en": "Member history"
+},
+"تعذر تحميل سجل العمليات": {
+ "fr": "Impossible de charger le journal d’activité",
+ "en": "Could not load the activity log"
+},
+"طلب تعديل البطاقة": {
+ "fr": "Demande de modification de carte",
+ "en": "Card change request"
 }
 };

@@ -87,3 +87,22 @@ export async function fetchAllMembersForExport({ paidIds = null } = {}) {
   // paidIds (Set) اختياري: يضيف عمود حالة الانخراط في الموسم الحالي
   return (data || []).map(({ id, ...r }) => (paidIds ? { ...r, membership: paidIds.has(id) ? 'منخرط' : 'غير منخرط' } : r));
 }
+
+export async function fetchMemberById(id) {
+  const { data, error } = await supabase.from('members').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+/** عمليات سجل التدقيق الخاصة بعضو واحد (القراءة تحكمها RLS) */
+export async function fetchMemberAuditLog(memberId) {
+  const { data, error } = await supabase
+    .from('audit_logs')
+    .select('id, action, description, created_at, profiles(full_name)')
+    .eq('entity_type', 'members')
+    .eq('entity_id', memberId)
+    .order('created_at', { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  return data || [];
+}

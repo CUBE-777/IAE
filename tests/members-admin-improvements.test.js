@@ -117,7 +117,7 @@ test('الواجهة: قبول جزئي وإشعار وتجديد جماعي و�
   const page = read('src/pages/admin/Members.jsx');
   assert.match(page, /doBulkRenew/);
   assert.match(page, /doCancelMembership/);
-  assert.match(page, /h\.id && canMemberSystem/);
+  assert.match(read('src/pages/admin/MemberDetailsModal.jsx'), /h\.id && canMemberSystem/);
   assert.match(page, /setInterval\(tick, 60000\)/);
   const modal = read('src/pages/admin/MemberCardRequestsModal.jsx');
   assert.match(modal, /notifyMember\(request\.id\)/);

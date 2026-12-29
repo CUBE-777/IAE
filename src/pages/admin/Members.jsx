@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AdminLayout from '../../layouts/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
-import MembershipDocs from '../../components/admin/MembershipDocs';
+import MemberDetailsModal from './MemberDetailsModal';
 import MemberFormModal from './MemberFormModal';
 import MemberActivationModal from './MemberActivationModal';
 import MemberAccessRequestsModal from './MemberAccessRequestsModal';
@@ -15,7 +15,7 @@ import { downloadCsv } from '../../utils/csvExport';
 import { pageWindow } from '../../utils/pagination';
 import { fetchLinkedBoardMemberIds } from '../../services/supabase/adminBoard.service';
 import {
-  fetchMembersPage, softDeleteMember, restoreMember, fetchAllMembersForExport, PAGE_SIZE,
+  fetchMembersPage, softDeleteMember, restoreMember, fetchAllMembersForExport, fetchMemberById, fetchMemberAuditLog, PAGE_SIZE,
 } from '../../services/supabase/adminMembers.service';
 
 import { tr, trStrong, dateLocale, currentLang } from '../../i18n/adminDict';
@@ -29,7 +29,6 @@ const ACTIVATION_BADGE = {
   expired: { cls: 'admin-badge-rejected', label: 'انتهى رابط التفعيل' },
   activated: { cls: 'admin-badge-approved', label: 'حساب مفعّل' },
 };
-const CARD_STATUS = { pending: 'قيد المراجعة', approved: 'معتمد', rejected: 'مرفوض', cancelled: 'ملغى' };
 const FIELD = (v) => (v == null || v === '' ? '—' : v);
 const CSV_HEADERS = ['full_name', 'university', 'promotion', 'track', 'profession', 'city', 'email', 'phone', 'status'];
 const CSV_HEADERS_WITH_MEMBERSHIP = [...CSV_HEADERS, 'membership'];
@@ -109,21 +108,31 @@ export default function Members() {
   };
   useEffect(loadMembership, []);
 
+  const detailRequest = useRef(0); // يمنع رد عضو سابق من الظهور في نافذة عضو آخر
   const openDetails = async (m) => {
+    const request = ++detailRequest.current;
     setDetailTarget(m);
     setDetail(undefined);
     try {
-      const [priv, history, cardRequests] = await Promise.all([
+      let logsFailed = false;
+      const [priv, history, cardRequests, logs] = await Promise.all([
         fetchMemberPrivate(m.id),
         fetchMemberMemberships(m.id),
         // قبل تشغيل 0036 أو لمن لا يملك الصلاحية: يبقى القسم فارغًا ولا تفشل التفاصيل
         canMemberSystem ? fetchMemberCardRequests(m.id).catch(() => []) : Promise.resolve([]),
+        fetchMemberAuditLog(m.id).catch(() => { logsFailed = true; return []; }),
       ]);
-      setDetail({ priv, history, cardRequests });
+      if (request === detailRequest.current) setDetail({ priv, history, cardRequests, logs, logsFailed });
     } catch (err) {
       console.error('member details load failed', err);
-      setDetail(null);
+      if (request === detailRequest.current) setDetail(null);
     }
+  };
+
+  // بعد أي إجراء: إعادة قراءة سجل العضو المفتوح
+  const refreshDetails = async (m = detailTarget) => {
+    if (!m) return;
+    openDetails((await fetchMemberById(m.id).catch(() => null)) || m);
   };
 
   const doRenew = async (member) => {
@@ -134,6 +143,7 @@ export default function Members() {
       t?.remove();
       window.notify?.success(tr('تم تسجيل الانخراط وإضافة الإيراد إلى الميزانية'));
       loadMembership();
+      if (detailTarget?.id === member.id) refreshDetails(member);
     } catch (err) {
       t?.remove();
       window.notify?.fromError(err, tr('تعذّر تسجيل الانخراط'));
@@ -232,6 +242,7 @@ export default function Members() {
       t?.remove();
       window.notify?.success(tr('تم حذف العضو'));
       load();
+      if (detailTarget?.id === member.id) refreshDetails(member);
     } catch (err) {
       t?.remove();
       window.notify?.fromError(err, tr('تعذر الحذف'));
@@ -245,6 +256,7 @@ export default function Members() {
       t?.remove();
       window.notify?.success(tr('تم استرجاع العضو'));
       load();
+      if (detailTarget?.id === member.id) refreshDetails(member);
     } catch (err) {
       t?.remove();
       window.notify?.fromError(err, tr('تعذر الاسترجاع'));
@@ -379,7 +391,10 @@ export default function Members() {
                     </td>
                     <td className="admin-cell-actions">
                       {showDeleted ? (
-                        <button className="admin-btn admin-btn-primary admin-btn-sm" onClick={() => doRestore(m)}>{tr('استرجاع')}</button>
+                        <>
+                          <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => openDetails(m)}>{tr('تفاصيل')}</button>
+                          <button className="admin-btn admin-btn-primary admin-btn-sm" onClick={() => doRestore(m)}>{tr('استرجاع')}</button>
+                        </>
                       ) : (
                         <>
                       <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => openDetails(m)}>{tr('تفاصيل')}</button>
@@ -427,11 +442,12 @@ export default function Members() {
           onSaved={() => {
             setFormTarget(undefined);
             load();
+            refreshDetails();
           }}
         />
       )}
 
-      {activationTarget && <MemberActivationModal member={activationTarget} onClose={() => setActivationTarget(null)} onIssued={loadActivation} />}
+      {activationTarget && <MemberActivationModal member={activationTarget} onClose={() => setActivationTarget(null)} onIssued={() => { loadActivation(); refreshDetails(); }} />}
       {accessOpen && <MemberAccessRequestsModal onClose={() => setAccessOpen(false)} onChanged={loadPendingCards} />}
       {requestsOpen && (
         <MemberCardRequestsModal
@@ -452,70 +468,25 @@ export default function Members() {
         </Modal>
       )}
 
-      {detailTarget && (
-        <Modal onClose={() => setDetailTarget(null)}>
-          <h3>{tr('تفاصيل العضو')}</h3>
-          <p><strong>{tr('الاسم')}:</strong> {detailTarget.full_name}</p>
-          <p><strong>{tr('البريد الإلكتروني')}:</strong> {FIELD(detailTarget.email)}</p>
-          <p><strong>{tr('الهاتف')}:</strong> {FIELD(detailTarget.phone)}</p>
-          {detail === undefined && <p>{tr('جارٍ التحميل…')}</p>}
-          {detail === null && <p>{tr('تعذّر تحميل التفاصيل')}</p>}
-          {detail && (
-            <>
-              {detail.priv ? (
-                <>
-                  <p><strong>{tr('تاريخ الميلاد')}:</strong> {FIELD(detail.priv.birth_date)}</p>
-                  <p><strong>{tr('المستوى الدراسي')}:</strong> {FIELD(detail.priv.level)}</p>
-                  <p><strong>{tr('رقم أبوجي / مسار')}:</strong> {FIELD(detail.priv.form_data?.apogee)}</p>
-                  <p><strong>{tr('المهارات')}:</strong> {FIELD(detail.priv.skills)}</p>
-                  <p><strong>{tr('الاهتمامات')}:</strong> {FIELD(detail.priv.interests)}</p>
-                  {(detail.priv.emergency_name || detail.priv.emergency_phone) && (
-                    <>
-                      <p><strong>{tr('جهة الاتصال الطارئة')}:</strong> {FIELD(detail.priv.emergency_name)} ({FIELD(detail.priv.emergency_relation)})</p>
-                      <p><strong>{tr('هاتف الطوارئ')}:</strong> <span dir="ltr">{FIELD(detail.priv.emergency_phone)}</span></p>
-                    </>
-                  )}
-                  {detail.priv.form_data?.motivation && (
-                    <p><strong>{tr('سبب الانضمام')}:</strong> {detail.priv.form_data.motivation}</p>
-                  )}
-                  <MembershipDocs data={detail.priv.form_data} />
-                  <p><strong>{tr('الموافقة على النظام الداخلي')}:</strong> {detail.priv.rules_accepted_at ? tr('نعم') : tr('لا')}</p>
-                </>
-              ) : (
-                <p>{tr('لا توجد بيانات إضافية لهذا العضو.')}</p>
-              )}
-              <h4>{tr('سجل الانخراطات')}</h4>
-              {detail.history.length === 0 ? <p>—</p> : (
-                <ul className="admin-summary-list">
-                  {detail.history.map((h) => (
-                    <li key={h.id || h.season}>
-                      {h.season} — {h.amount} MAD ({h.paid_at})
-                      {h.id && canMemberSystem && (
-                        <> <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => { setCancelReason(''); setCancelTarget({ membership: h, memberName: detailTarget.full_name }); }}>{tr('إلغاء الانخراط')}</button></>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {detail.cardRequests?.length > 0 && (
-                <>
-                  <h4>{tr('طلبات تعديل البطاقة')}</h4>
-                  <ul className="admin-summary-list">
-                    {detail.cardRequests.map((r) => (
-                      <li key={r.id}>
-                        {new Date(r.created_at).toLocaleDateString(dateLocale())} — {tr(CARD_STATUS[r.status] || r.status)}
-                        {r.status === 'rejected' && r.review_note ? ` (${r.review_note})` : ''}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </>
-          )}
-          <div className="admin-modal-actions">
-            <button className="admin-btn admin-btn-ghost" onClick={() => setDetailTarget(null)}>{tr('إغلاق')}</button>
-          </div>
-        </Modal>
+      {/* تُخفى مؤقتًا أثناء نافذة إجراء (لا نافذتان فوق بعضهما: Escape والتركيز) ثم تعود */}
+      {detailTarget && formTarget === undefined && !activationTarget && !renewTarget && !deleteTarget && !cancelTarget && (
+        <MemberDetailsModal
+          member={detailTarget}
+          detail={detail}
+          season={settings.season}
+          isPaid={paid.has(detailTarget.id)}
+          activation={activation}
+          boardRole={boardOf.get(detailTarget.id)}
+          canMemberSystem={canMemberSystem}
+          onClose={() => setDetailTarget(null)}
+          onRetry={() => openDetails(detailTarget)}
+          onEdit={() => setFormTarget(detailTarget)}
+          onRenew={() => setRenewTarget(detailTarget)}
+          onActivation={() => setActivationTarget(detailTarget)}
+          onDelete={() => setDeleteTarget(detailTarget)}
+          onRestore={() => doRestore(detailTarget)}
+          onCancelMembership={(membership) => { setCancelReason(''); setCancelTarget({ membership, memberName: detailTarget.full_name }); }}
+        />
       )}
 
       {bulkOpen && (
