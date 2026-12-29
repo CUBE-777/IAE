@@ -2730,5 +2730,120 @@
     "invalid": "Badge non valide",
     "loading": "Vérification…",
     "error": "Vérification impossible, réessayez"
+  },
+  "aboutClub": {
+    "nav": "Qui sommes-nous ?",
+    "back": "Retour au site",
+    "start": "Découvrir le club",
+    "hello": "Sections",
+    "name": "Intelligence Artificielle Embarquée",
+    "line": "Comprendre comment une machine raisonne, puis l’embarquer dans de vrais appareils.",
+    "idT": "Notre identité",
+    "vision": "Notre vision",
+    "visionD": "Une communauté étudiante qui crée une technologie utile.",
+    "mission": "Notre mission",
+    "missionD": "Réunir les étudiants intéressés par l’IA et l’embarqué pour apprendre par la pratique.",
+    "values": "Nos valeurs",
+    "valuesD": "Entraide, curiosité, innovation, partage.",
+    "domT": "Nos domaines",
+    "progT": "Programme annuel 2026-2027",
+    "goal": "Objectif",
+    "period": "Période",
+    "day": "Journée internationale",
+    "tba": "À annoncer",
+    "phase": "Phase {{n}} sur 2 du projet Atlas IA",
+    "future": "À venir : automne 2027",
+    "projT": "Nos projets et notre impact",
+    "projD": "Apprendre en faisant : des équipes mènent des projets de l’idée aux tests.",
+    "atlasT": "Atlas IA",
+    "atlasD": "Un projet qui relie l’IA à la langue amazighe, en deux phases dans le programme de cette année.",
+    "endT": "Notre vision",
+    "aims": [
+      "Développer les compétences",
+      "Encourager l’innovation",
+      "Lier savoir et pratique",
+      "Créer des projets utiles",
+      "Bâtir une communauté technique solidaire"
+    ],
+    "sound": "Lancer la musique",
+    "mute": "Couper la musique",
+    "vol": "Volume",
+    "fx": "Effets sonores",
+    "acts": [
+      {
+        "n": "Lancement du club et journée d’accueil",
+        "g": "Présenter le club et accueillir les nouveaux membres"
+      },
+      {
+        "n": "Rencontre et cohésion des membres",
+        "g": "Former une équipe soudée qui se connaît"
+      },
+      {
+        "n": "Découverte de la bourse PASS",
+        "g": "Faire connaître la bourse et l’expliquer aux étudiants"
+      },
+      {
+        "n": "Sortie-détente et bien-être",
+        "g": "Souffler et renforcer les liens hors des cours"
+      },
+      {
+        "n": "Initiation à Arduino",
+        "g": "Acquérir les bases de la programmation des microcontrôleurs"
+      },
+      {
+        "n": "Profils LinkedIn et GitHub avec l’aide de l’IA",
+        "g": "Valoriser ses compétences et projets"
+      },
+      {
+        "n": "Conférence – Table ronde",
+        "g": "Partager des expériences et débattre de la technologie"
+      },
+      {
+        "n": "CodeRush – Le défi de programmation",
+        "g": "Développer la résolution de problèmes par le défi"
+      },
+      {
+        "n": "Atlas IA en amazighe : annonce et sensibilisation",
+        "g": "Présenter le projet et impliquer les étudiants"
+      },
+      {
+        "n": "Atlas IA : développement, tests et préparation commerciale",
+        "g": "Passer de l’idée à un produit testé"
+      },
+      {
+        "n": "Cérémonie du club",
+        "g": "Reconnaître l’engagement des membres"
+      },
+      {
+        "n": "Autumn School – École d’automne technologique",
+        "g": "Prolongement prévu à l’automne 2027"
+      }
+    ],
+    "doms": [
+      {
+        "n": "Intelligence Artificielle",
+        "d": "Des modèles qui apprennent des données"
+      },
+      {
+        "n": "Systèmes Embarqués",
+        "d": "Du logiciel au cœur des appareils"
+      },
+      {
+        "n": "Programmation & Développement",
+        "d": "De l’algorithme à l’application"
+      },
+      {
+        "n": "Robotique & Électronique",
+        "d": "Capteurs, circuits et mouvement"
+      },
+      {
+        "n": "Innovation & Recherche",
+        "d": "Tester et vérifier les idées"
+      },
+      {
+        "n": "Compétences numériques",
+        "d": "Les outils des études et du travail"
+      }
+    ]
   }
 }

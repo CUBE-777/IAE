@@ -2730,5 +2730,120 @@
     "invalid": "Badge not valid",
     "loading": "Checking…",
     "error": "Could not verify, try again"
+  },
+  "aboutClub": {
+    "nav": "Who are we?",
+    "back": "Back to the site",
+    "start": "Explore the club",
+    "hello": "Sections",
+    "name": "Embedded Artificial Intelligence",
+    "line": "Learn how a machine reasons, then put that inside real devices.",
+    "idT": "Our identity",
+    "vision": "Our vision",
+    "visionD": "A student community that builds useful technology.",
+    "mission": "Our mission",
+    "missionD": "Bring together students keen on AI and embedded systems to learn by doing.",
+    "values": "Our values",
+    "valuesD": "Teamwork, curiosity, innovation, sharing.",
+    "domT": "Our fields",
+    "progT": "Annual programme 2026-2027",
+    "goal": "Goal",
+    "period": "Period",
+    "day": "International day",
+    "tba": "To be announced",
+    "phase": "Phase {{n}} of 2 of the Atlas IA project",
+    "future": "Upcoming: autumn 2027",
+    "projT": "Our projects and impact",
+    "projD": "Learning by building: teams take projects from idea to testing.",
+    "atlasT": "Atlas IA",
+    "atlasD": "A project linking AI with the Amazigh language, in two phases of this year’s programme.",
+    "endT": "Our vision ahead",
+    "aims": [
+      "Grow student skills",
+      "Encourage innovation",
+      "Connect knowledge to practice",
+      "Create projects of value",
+      "Build a collaborative tech community"
+    ],
+    "sound": "Play music",
+    "mute": "Stop music",
+    "vol": "Volume",
+    "fx": "Interaction sounds",
+    "acts": [
+      {
+        "n": "Club launch and welcome day",
+        "g": "Introduce the club and welcome new members"
+      },
+      {
+        "n": "Member meetup and team bonding",
+        "g": "Build a close team whose members know each other"
+      },
+      {
+        "n": "Discovering the PASS scholarship",
+        "g": "Explain the scholarship to students"
+      },
+      {
+        "n": "Outing and well-being",
+        "g": "Unwind and strengthen ties outside class"
+      },
+      {
+        "n": "Introduction to Arduino",
+        "g": "Learn the basics of microcontroller programming"
+      },
+      {
+        "n": "LinkedIn and GitHub profiles with AI help",
+        "g": "Showcase skills and projects"
+      },
+      {
+        "n": "Conference and round table",
+        "g": "Share experience and discuss technology"
+      },
+      {
+        "n": "CodeRush – the coding challenge",
+        "g": "Sharpen problem solving through competition"
+      },
+      {
+        "n": "Atlas IA in Amazigh: announcement and awareness",
+        "g": "Present the project and involve students"
+      },
+      {
+        "n": "Atlas IA: development, testing and commercial preparation",
+        "g": "Turn the idea into a tested product"
+      },
+      {
+        "n": "Club ceremony",
+        "g": "Recognise members’ commitment"
+      },
+      {
+        "n": "Autumn School – technology autumn school",
+        "g": "A planned extension in autumn 2027"
+      }
+    ],
+    "doms": [
+      {
+        "n": "Artificial Intelligence",
+        "d": "Models that learn from data"
+      },
+      {
+        "n": "Embedded Systems",
+        "d": "Software inside devices"
+      },
+      {
+        "n": "Programming & Development",
+        "d": "From algorithm to application"
+      },
+      {
+        "n": "Robotics & Electronics",
+        "d": "Sensors, circuits and motion"
+      },
+      {
+        "n": "Innovation & Research",
+        "d": "Testing and checking ideas"
+      },
+      {
+        "n": "Digital skills",
+        "d": "Tools for study and work"
+      }
+    ]
   }
 }

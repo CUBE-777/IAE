@@ -10,6 +10,7 @@ import { useAdminPwa } from '../../hooks/useAdminPwa';
 
 // Code splitting: الصفحة الرئيسية تبقى في الحزمة الأولى (أسرع ظهور)، وباقي الصفحات — خصوصًا
 // لوحة الإدارة — تُحمَّل عند الطلب فقط، فلا يحمّل الزائر العادي كود الإدارة وقاموسها.
+const AboutClub = lazy(() => import('../../pages/public/AboutClub'));
 const Members = lazy(() => import('../../pages/public/Members'));
 const Board = lazy(() => import('../../pages/public/Board'));
 const Activity = lazy(() => import('../../pages/public/Activity'));
@@ -101,6 +102,7 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { path: '/', element: <Home /> },
+      { path: '/a-propos', element: <AboutClub /> },
       { path: '/members', element: <Members /> },
       { path: '/board', element: <Board /> },
       { path: '/activity/:slug', element: <Activity /> },

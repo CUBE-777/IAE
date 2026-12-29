@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 import { useMobileNav } from '../../hooks/useMobileNav';
@@ -87,6 +88,9 @@ export default function Header({ brandName }) {
           <ul>
             {links.map(([id, label]) => (
               <li key={id}>
+                {id === 'about' ? (
+                  <Link to="/a-propos" className="nav-about-club" onClick={close}>{t('aboutClub.nav')}</Link>
+                ) : (
                 <a
                   href={`#${id}`}
                   className={activeId === id ? 'active' : undefined}
@@ -95,6 +99,7 @@ export default function Header({ brandName }) {
                 >
                   {label}
                 </a>
+                )}
               </li>
             ))}
             <NavMore label={t('nav.more')} items={moreItems} activeKey={activeId} activeCurrent="location" onNavigate={close} />

@@ -1145,3 +1145,5 @@
 .lang-switcher-menu li button:hover {
   background: rgba(var(--white-rgb), 0.1);
 }
+
+#site-header nav a.nav-about-club{border:1px solid var(--gold);border-radius:8px;padding-inline:.7rem}
