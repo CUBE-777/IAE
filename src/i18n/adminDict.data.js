@@ -2874,5 +2874,97 @@ export const ADMIN_DICT = {
  "أُضيفت الدعوات": {
   "fr": "Invitations ajoutées",
   "en": "Invitations added"
- }
+ },
+"شارات أعضاء المكتب": {
+ "fr": "Badges du bureau",
+ "en": "Board badges"
+},
+"التعديلات تخص الشارة فقط وتُحفظ في هذا المتصفح، ولا تغيّر بيانات الأعضاء": {
+ "fr": "Les modifications concernent uniquement le badge, sont enregistrées dans ce navigateur et ne changent pas les données des membres",
+ "en": "Edits apply to the badge only, are saved in this browser and do not change member records"
+},
+"الاسم الكامل": {
+ "fr": "Nom complet",
+ "en": "Full name"
+},
+"المنصب": {
+ "fr": "Poste",
+ "en": "Position"
+},
+"رقم العضوية": {
+ "fr": "N° Membre",
+ "en": "Member ID"
+},
+"السنة الجامعية": {
+ "fr": "Année universitaire",
+ "en": "Academic year"
+},
+"امسح الرمز للتحقق": {
+ "fr": "Scanner pour vérifier",
+ "en": "Scan to verify"
+},
+"عضو المكتب": {
+ "fr": "Membre du bureau",
+ "en": "Board member"
+},
+"شارة العضوية": {
+ "fr": "BADGE DE MEMBRE",
+ "en": "MEMBERSHIP BADGE"
+},
+"تضمين في ملف A4": {
+ "fr": "Inclure dans le PDF A4",
+ "en": "Include in A4 PDF"
+},
+"لغة الشارة": {
+ "fr": "Langue du badge",
+ "en": "Badge language"
+},
+"العربية": {
+ "fr": "Arabe",
+ "en": "Arabic"
+},
+"رابط التحقق (QR)": {
+ "fr": "Lien de vérification (QR)",
+ "en": "Verification link (QR)"
+},
+"الصورة الشخصية": {
+ "fr": "Photo",
+ "en": "Photo"
+},
+"تعذر قراءة الصورة": {
+ "fr": "Impossible de lire l’image",
+ "en": "Could not read the image"
+},
+"تعذر تحميل صورة": {
+ "fr": "Photo impossible à charger",
+ "en": "Could not load photo"
+},
+"تعذر إنشاء ملف PDF": {
+ "fr": "Impossible de créer le PDF",
+ "en": "Could not create the PDF"
+},
+"استرجاع البيانات الأصلية": {
+ "fr": "Rétablir les données d’origine",
+ "en": "Restore original data"
+},
+"معاينة الشارة": {
+ "fr": "Aperçu du badge",
+ "en": "Badge preview"
+},
+"تنزيل هذه الشارة PDF": {
+ "fr": "Télécharger ce badge (PDF)",
+ "en": "Download this badge (PDF)"
+},
+"تنزيل المحدَّدين A4": {
+ "fr": "Télécharger la sélection (A4)",
+ "en": "Download selected (A4)"
+},
+"جاري إنشاء الملف...": {
+ "fr": "Création du fichier…",
+ "en": "Creating file…"
+},
+"عند الطباعة اختر الحجم الفعلي (100%).": {
+ "fr": "À l’impression, choisissez la taille réelle (100 %).",
+ "en": "When printing, choose actual size (100%)."
+}
 };

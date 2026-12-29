@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AdminLayout from '../../layouts/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
@@ -100,7 +101,10 @@ export default function Board() {
       <AdminPageHeader
         title={tr('أعضاء المكتب')}
         subtitle={tr('يظهر هذا الترتيب في صفحة "المكتب" على الموقع العام')}
-        actions={readOnly ? null : <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة عضو مكتب')}</button>}
+        actions={<>
+          <Link className="admin-btn admin-btn-ghost" to="/admin/board/badges">{tr('شارات أعضاء المكتب')}</Link>
+          {!readOnly && <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة عضو مكتب')}</button>}
+        </>}
       />
 
       <div className="admin-panel">

@@ -51,6 +51,8 @@ const Requests = lazy(() => import('../../pages/admin/Requests'));
 const AdminMembers = lazy(() => import('../../pages/admin/Members'));
 const PeopleCards = lazy(() => import('../../pages/admin/PeopleCards'));
 const AdminBoard = lazy(() => import('../../pages/admin/Board'));
+const BoardBadges = lazy(() => import('../../pages/admin/BoardBadges'));
+const VerifyBoard = lazy(() => import('../../pages/public/VerifyBoard'));
 const Activities = lazy(() => import('../../pages/admin/Activities'));
 const AdminProjects = lazy(() => import('../../pages/admin/Projects'));
 const InternalFiles = lazy(() => import('../../pages/admin/InternalFiles'));
@@ -118,6 +120,8 @@ export const router = createBrowserRouter([
       // صفحة التحقق العامة من بطاقة العضوية الرقمية (0040): يفتحها من يمسح الرمز بكاميرا الهاتف — غير مفهرسة وبلا تخزين
       { path: '/verify/:token', element: <VerifyCard /> },
       // التحقق العام من الشهادات (QR الشهادة): مسار مستقل تمامًا عن /verify/:token — غير مفهرس وبلا تخزين للرمز
+      // التحقق العام من شارة عضو المكتب
+      { path: '/verify-board/:id', element: <VerifyBoard /> },
       { path: '/verify-certificate/:token', element: <VerifyCertificate /> },
 
       // فضاء المنخرطين (المرحلة 4): دخول وتفعيل عامّان، وما بعدهما خلف حارس حساب العضو (MemberLayout). كلها غير مفهرسة
@@ -162,6 +166,7 @@ export const router = createBrowserRouter([
       { path: '/admin/requests', element: protectedAdmin(ROLES_REQUESTS, <Requests />) },
       { path: '/admin/people-cards', element: protectedAdmin(ROLES_CONTENT_VIEW, <PeopleCards />) },
       { path: '/admin/board', element: protectedAdmin(ROLES_CONTENT_VIEW, <AdminBoard />) },
+      { path: '/admin/board/badges', element: protectedAdmin(ROLES_CONTENT_VIEW, <BoardBadges />) },
       { path: '/admin/activities', element: protectedAdmin(ROLES_CONTENT_VIEW, <Activities />) },
       { path: '/admin/projects', element: protectedAdmin(ROLES_PROJECTS, <AdminProjects />) },
       { path: '/admin/gallery', element: protectedAdmin(ROLES_CONTENT_VIEW, <Gallery />) },

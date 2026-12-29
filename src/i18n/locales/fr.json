@@ -2721,5 +2721,11 @@
         }
       }
     }
+  },
+  "verifyBoard": {
+    "valid": "Badge du bureau valide",
+    "invalid": "Badge non valide",
+    "loading": "Vérification…",
+    "error": "Vérification impossible, réessayez"
   }
 }

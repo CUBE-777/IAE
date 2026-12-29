@@ -2721,5 +2721,11 @@
         }
       }
     }
+  },
+  "verifyBoard": {
+    "valid": "Valid board member badge",
+    "invalid": "Badge not valid",
+    "loading": "Checking…",
+    "error": "Could not verify, try again"
   }
 }
