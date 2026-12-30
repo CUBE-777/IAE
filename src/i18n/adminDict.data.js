@@ -3046,5 +3046,33 @@ export const ADMIN_DICT = {
 "طلب تعديل البطاقة": {
  "fr": "Demande de modification de carte",
  "en": "Card change request"
-}
+},
+ "رقم العضوية: {{n}}": {
+  "fr": "N° d'adhérent : {{n}}",
+  "en": "Membership no.: {{n}}"
+ },
+ "انخراط الموسم {{s}} مسجَّل": {
+  "fr": "Adhésion {{s}} enregistrée",
+  "en": "{{s}} membership recorded"
+ },
+ "انخراط الموسم {{s}} غير مسجَّل": {
+  "fr": "Adhésion {{s}} non enregistrée",
+  "en": "{{s}} membership not recorded"
+ },
+ "لم يُسجَّل حضوره بعد": {
+  "fr": "Présence pas encore enregistrée",
+  "en": "Attendance not recorded yet"
+ },
+ "بطاقة عضوية غير صالحة أو عضو غير نشط": {
+  "fr": "Carte de membre non valide ou membre inactif",
+  "en": "Invalid membership card or inactive member"
+ },
+ "تأكيد الحضور": {
+  "fr": "Confirmer la présence",
+  "en": "Confirm attendance"
+ },
+ "مسح عضو آخر": {
+  "fr": "Scanner un autre membre",
+  "en": "Scan another member"
+ }
 };

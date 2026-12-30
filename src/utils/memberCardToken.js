@@ -1,7 +1,7 @@
 import { NOT_AUTHORIZED_RE } from './serverErrors.js';
 /**
  * src/utils/memberCardToken.js
- * منطق خالص (بلا React ولا شبكة) لرمز بطاقة العضوية المتجدد ولشارة الانخراط، ليُختبر مباشرة.
+ * منطق خالص (بلا React ولا شبكة) لرمز بطاقة العضوية ولشارة الانخراط، ليُختبر مباشرة.
  * الأرقام تطابق 0040: صلاحية الرمز 120 ثانية، والواجهة تجدّد عند 90 ثانية.
  */
 
@@ -35,6 +35,16 @@ export function shouldRefreshOnReturn(token, now) {
 /** نص الرابط الذي يُشفَّر في QR: الأصل + /verify/ + الرمز (لا شيء شخصي). */
 export function verifyUrl(origin, token) {
   return `${String(origin).replace(/\/+$/, '')}/verify/${token}`;
+}
+
+const CARD_URL_RE = /^https?:\/\/[^/?#\s]+\/verify\/([A-Za-z0-9_-]{22})\/?$/i;
+
+/**
+ * يستخرج رمز بطاقة العضوية من نص QR ممسوح (رابط …/verify/:token)، أو null. اسم النطاق لا يهمّ: الرمز وحده يُرسل
+ * إلى القاعدة وهي التي تتحقق منه (بطاقة طُبعت من نطاق سابق تبقى صالحة).
+ */
+export function parseMemberCardUrl(text) {
+  return CARD_URL_RE.exec(String(text ?? '').trim())?.[1] ?? null;
 }
 
 /** حالة شارة الانخراط للعضو: 'active' | 'lapsed' (الانخراط غير مجدَّد) | 'none' (غير منخرط) | 'unset' (لم يُضبط الموسم). */

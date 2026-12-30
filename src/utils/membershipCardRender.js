@@ -122,10 +122,21 @@ function drawQr(ctx, e, k, url) {
   ctx.restore();
 }
 
-function drawPhoto(ctx, e, k, img, name) {
+/** شعار النادي: يحلّ محلّ الصورة الشخصية حين لا توجد (أو حُذفت / تعذّر تحميلها). */
+export const PHOTO_FALLBACK_SRC = '/logo.jpg';
+
+function drawPhoto(ctx, e, k, img, logo, name) {
   const [x, y, w, h] = [e.x * k, e.y * k, e.w * k, e.h * k];
   if (img) { drawFitted(ctx, img, x, y, w, h, 'cover'); return; }
-  // صورة مفقودة: الأحرف الأولى من الاسم
+  if (logo) {
+    // الشعار كاملًا دون قصّ ولا تمديد، على خلفيته البيضاء داخل إطار الصورة نفسه
+    const pad = Math.min(w, h) * 0.04;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, w, h);
+    drawFitted(ctx, logo, x + pad, y + pad, w - pad * 2, h - pad * 2, 'contain');
+    return;
+  }
+  // احتياط أخير إن تعذّر تحميل الشعار: الأحرف الأولى من الاسم
   ctx.fillStyle = '#d5e6fb';
   ctx.fillRect(x, y, w, h);
   const initials = String(name || 'IAE').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => Array.from(p)[0]).join(AR.test(name) ? '\u200c' : '');
@@ -151,6 +162,9 @@ export async function ensureFonts() {
 export async function drawSide(canvas, side, data, k, { bleed = 0, skipQr = false } = {}) {
   const sources = [side.bg.image, ...side.elements.filter((e) => !e.hidden).map((e) => (e.type === 'photo' ? data.photoUrl : e.type === 'image' ? e.src : ''))].filter(Boolean);
   const images = new Map(await Promise.all(sources.map(async (s) => [s, await loadImage(s)])));
+
+  const needsLogo = !images.get(data.photoUrl) && side.elements.some((e) => e.type === 'photo' && !e.hidden);
+  const logo = needsLogo ? await loadImage(PHOTO_FALLBACK_SRC) : null;
 
   canvas.width = Math.round((CARD_W + 2 * bleed) * k);
   canvas.height = Math.round((CARD_H + 2 * bleed) * k);
@@ -186,7 +200,7 @@ export async function drawSide(canvas, side, data, k, { bleed = 0, skipQr = fals
       ctx.save();
       roundRect(ctx, x, y, w, h, radius);
       ctx.clip();
-      if (e.type === 'photo') drawPhoto(ctx, e, k, images.get(data.photoUrl), data.values.name);
+      if (e.type === 'photo') drawPhoto(ctx, e, k, images.get(data.photoUrl), logo, data.values.name);
       else if (images.get(e.src)) drawFitted(ctx, images.get(e.src), x, y, w, h, e.fit);
       ctx.restore();
     } else if (e.type === 'icon') {

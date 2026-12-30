@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseAttendanceCode } from '../../utils/attendanceCode';
+import { parseMemberCardUrl } from '../../utils/memberCardToken';
 import { tr } from '../../i18n/adminDict';
 
 const SAME_CODE_COOLDOWN_MS = 4000;
@@ -12,13 +13,15 @@ export const scannerSupported = () =>
  * ماسح رمز بطاقة الحضور من داخل الموقع. لا يرسل الصورة لأي مكان: الكشف محلي في المتصفح، وما يخرج هو الرمز المقروء فقط
  * (عبر onCode). يبدأ بزر (إذن الكاميرا يحتاج لمسة)، ويوقف الكاميرا عند الإغلاق أو إخفاء الصفحة.
  */
-export default function AttendanceScanner({ onCode }) {
+export default function AttendanceScanner({ onCode, onCardCode }) {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const timerRef = useRef(null);
   const lastRef = useRef({ token: null, at: 0 });
   const onCodeRef = useRef(onCode);
   onCodeRef.current = onCode;
+  const onCardCodeRef = useRef(onCardCode);
+  onCardCodeRef.current = onCardCode;
   const [state, setState] = useState('idle'); // idle | starting | running | denied | error
 
   const stop = useCallback(() => {
@@ -49,12 +52,15 @@ export default function AttendanceScanner({ onCode }) {
         try {
           const found = await detector.detect(video);
           for (const f of found) {
-            const token = parseAttendanceCode(f.rawValue);
+            // رمز حضور النشاط (IAE-…) أو رمز بطاقة العضوية المطبوعة (…/verify/:token)
+            const attToken = parseAttendanceCode(f.rawValue);
+            const token = attToken || parseMemberCardUrl(f.rawValue);
             if (!token) continue;
             const now = Date.now();
             if (lastRef.current.token === token && now - lastRef.current.at < SAME_CODE_COOLDOWN_MS) return;
             lastRef.current = { token, at: now };
-            onCodeRef.current(token);
+            if (attToken) onCodeRef.current(token);
+            else onCardCodeRef.current?.(token);
             return;
           }
         } catch {
