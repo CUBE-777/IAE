@@ -55,7 +55,7 @@
  "src/services/supabase/peopleDirectory.service.js": 1,
  "src/services/supabase/storage.service.js": 1,
  "src/utils/arabicSearch.js": 2,
- "src/utils/auditActions.js": 83,
+ "src/utils/auditActions.js": 84,
  "src/utils/auditDescription.js": 35,
  "src/utils/imageCompress.js": 1,
  "src/utils/personTranslations.js": 24,

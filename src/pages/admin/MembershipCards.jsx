@@ -203,6 +203,7 @@ export default function MembershipCards() {
             </fieldset>
             <fieldset>
               <legend>{t('mcards.layout')}</legend>
+              {select(t('documents.paper'), print.paper, [['a4', 'A4'], ['a3', 'A3']], (v) => setP('paper', v))}
               {select(t('mcards.orientation'), print.orientation, [['portrait', t('mcards.portrait')], ['landscape', t('mcards.landscape')]], (v) => setP('orientation', v))}
               {select(t('mcards.flip'), print.flip, [['long', t('mcards.flipLong')], ['short', t('mcards.flipShort')]], (v) => setP('flip', v))}
               <div className="mc-nums">

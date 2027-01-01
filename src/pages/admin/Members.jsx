@@ -3,6 +3,7 @@ import AdminLayout from '../../layouts/AdminLayout';
 import StateBox from '../../components/admin/StateBox';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
+import QuickExportButton from '../../components/documents/QuickExportButton';
 import MemberDetailsModal from './MemberDetailsModal';
 import MemberFormModal from './MemberFormModal';
 import MemberActivationModal from './MemberActivationModal';
@@ -304,6 +305,7 @@ export default function Members() {
               </button>
             )}
             <button className="admin-quick-action" disabled={exporting} onClick={exportCsv}>{tr('تصدير CSV')}</button>
+            <QuickExportButton type="members" initial={{ status, paid: paidFilter }} />
             <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة عضو')}</button>
           </>
         }

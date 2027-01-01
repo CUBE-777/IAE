@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AdminLayout from '../../layouts/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import StateBox from '../../components/admin/StateBox';
+import QuickExportButton from '../../components/documents/QuickExportButton';
 import { TransactionModal, VoidModal, CategoriesModal, KIND_LABEL } from './BudgetModals';
 import { fetchCategories, fetchTransactions, getReceiptUrl } from '../../services/supabase/budget.service';
 import { downloadCsv } from '../../utils/csvExport';
@@ -138,6 +139,7 @@ export default function Budget() {
             <button type="button" className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة معاملة')}</button>
             <button type="button" className="admin-quick-action" onClick={() => setCatsOpen(true)}>{tr('الفئات')}</button>
             <button type="button" className="admin-quick-action" onClick={exportCsv} disabled={!rows}>{tr('تصدير CSV')}</button>
+            <QuickExportButton type="finance" initial={{ from: range.from, to: range.to, kind: kindFilter, categoryId: catFilter }} />
           </>
         )}
       />

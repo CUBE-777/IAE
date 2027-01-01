@@ -22,6 +22,7 @@ export const ADMIN_NAV = [
   { sectionKey: 'sectionFinance', section: 'المالية' },
   { key: 'budget', labelKey: 'budget', label: 'الميزانية', href: '/admin/budget', icon: 'wallet', roles: ROLES_BUDGET },
   { sectionKey: 'sectionDocs', section: 'الوثائق' },
+  { key: 'documents', labelKey: 'documents', label: 'الوثائق والتقارير', href: '/admin/documents', icon: 'printer', roles: [] },
   { key: 'internalFiles', labelKey: 'internalFiles', label: 'الملفات الداخلية', href: '/admin/internal-files', icon: 'folder', roles: ROLES_INTERNAL_FILES_VIEW },
   { sectionKey: 'sectionCertificates', section: 'الشهادات' },
   { key: 'certificates', labelKey: 'certificates', label: 'الشهادات', href: '/admin/certificates', icon: 'award', roles: ROLES_CERT_REVIEW },

@@ -125,6 +125,11 @@ export const AUDIT_ACTIONS = {
   "fr": "Export de cartes de membre",
   "en": "Exported membership cards"
  },
+ "ADMIN_EXPORTED_DOCUMENT": {
+  "ar": "تصدير وثيقة PDF",
+  "fr": "Export d'un document PDF",
+  "en": "Exported a PDF document"
+ },
  "ADMIN_SAVED_CARD_DESIGN": {
   "ar": "حفظ تصميم بطاقة العضوية",
   "fr": "Modèle de carte enregistré",

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import AdminLayout from '../../layouts/AdminLayout';
 import StateBox from '../../components/admin/StateBox';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { isReadOnlyRole } from '../../constants/roles';
+import QuickExportButton from '../../components/documents/QuickExportButton';
 import ActivityFormModal from './ActivityFormModal';
 import ActivityAttendanceModal from './ActivityAttendanceModal';
 import ActivityInvitationsModal from './ActivityInvitationsModal';
@@ -18,6 +20,7 @@ const STATUS_TO_BADGE = { draft: 'pending', published: 'approved', archived: 're
 
 export default function Activities() {
   const readOnly = isReadOnlyRole(useAuth().profile?.role);
+  const { t: i18nT } = useTranslation();
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
   const [formTarget, setFormTarget] = useState(undefined);
@@ -87,7 +90,10 @@ export default function Activities() {
       <AdminPageHeader
         title={tr('الأنشطة')}
         subtitle={tr('إدارة أنشطة النادي ونشرها في الموقع')}
-        actions={readOnly ? null : <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة نشاط')}</button>}
+        actions={<>
+          <QuickExportButton type="activities" />
+          {!readOnly && <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة نشاط')}</button>}
+        </>}
       />
 
       <div className="admin-panel">
@@ -107,6 +113,8 @@ export default function Activities() {
                     <td data-label={tr('الحالة')}><span className={`admin-badge admin-badge-${STATUS_TO_BADGE[a.status]}`}>{tr(STATUS_LABEL[a.status] || a.status)}</span></td>
                     <td className="admin-cell-actions">
                       {readOnly ? '—' : (<>
+                      <QuickExportButton type="activities" initial={{ activityId: a.id }} label={i18nT('documents.report')} className="admin-btn admin-btn-ghost admin-btn-sm" />
+                      <QuickExportButton type="attendance" initial={{ activityId: a.id }} label={i18nT('documents.sheet')} className="admin-btn admin-btn-ghost admin-btn-sm" />
                       <button className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => setFormTarget(a)}>{tr('تعديل')}</button>
                       {a.status !== 'published' ? (
                         <button className="admin-btn admin-btn-primary admin-btn-sm" onClick={() => changeStatus(a, 'published')}>{tr('نشر')}</button>

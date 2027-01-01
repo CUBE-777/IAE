@@ -404,7 +404,8 @@
       "sectionCertificates": "Certificates",
       "internalFiles": "Internal files",
       "sectionAccount": "My account",
-      "security": "Account security"
+      "security": "Account security",
+      "documents": "Documents & Reports"
     },
     "roles": {
       "developer": "Developer",
@@ -1351,7 +1352,12 @@
       "security": "Security",
       "announcements": "Announcements",
       "newAnnouncements": "New announcements",
-      "more": "More", "moreLabel": "More options", "tabsLabel": "Quick navigation", "memberSince": "Member", "install": "Install app", "installIosHint": "On iPhone: tap Share, then \"Add to Home Screen\".",
+      "more": "More",
+      "moreLabel": "More options",
+      "tabsLabel": "Quick navigation",
+      "memberSince": "Member",
+      "install": "Install app",
+      "installIosHint": "On iPhone: tap Share, then \"Add to Home Screen\".",
       "id": "Membership card",
       "boardCard": "Board card",
       "admin": "Admin panel",
@@ -1441,7 +1447,11 @@
       "notMemberTitle": "This is not a member account",
       "notMemberText": "The account you used isn't linked to an active member. Sign out and use your member account.",
       "goAdmin": "Go to the admin panel",
-      "tabs": { "label": "My profile sections", "overview": "My card", "private": "My private details" },
+      "tabs": {
+        "label": "My profile sections",
+        "overview": "My card",
+        "private": "My private details"
+      },
       "completeness": {
         "title": "Card completeness",
         "done": "Your card is complete. Thank you!",
@@ -1456,7 +1466,10 @@
           "translations": "A French or English translation"
         }
       },
-      "preview": { "title": "How your card appears to visitors", "hidden": "Your card is not currently visible; this is a preview of how it will look once shown." },
+      "preview": {
+        "title": "How your card appears to visitors",
+        "hidden": "Your card is not currently visible; this is a preview of how it will look once shown."
+      },
       "hello": "Hello {{name}}",
       "cardTitle": "Your card on the site",
       "cardText": "This is the information published on the members page. Any change is reviewed by the administration before it goes live.",
@@ -1565,7 +1578,13 @@
       "qrLabel": "QR code to verify your membership",
       "refresh": "Try again",
       "fullscreen": "Full screen",
-      "permanent": "Permanent code: it only changes when you renew it.", "regenerate": "New code", "regenerating": "Creating…", "regenerateConfirmTitle": "Create a new code?", "regenerateConfirmText": "Your current code will stop working immediately, and any printed or captured copy will no longer be valid. Use this if you think someone copied your code.", "regenerateYes": "Yes, create a new code", "regenerateNo": "Cancel",
+      "permanent": "Permanent code: it only changes when you renew it.",
+      "regenerate": "New code",
+      "regenerating": "Creating…",
+      "regenerateConfirmTitle": "Create a new code?",
+      "regenerateConfirmText": "Your current code will stop working immediately, and any printed or captured copy will no longer be valid. Use this if you think someone copied your code.",
+      "regenerateYes": "Yes, create a new code",
+      "regenerateNo": "Cancel",
       "fullscreenLabel": "Membership code in full screen",
       "close": "Close",
       "expiresIn": "This code expires in {{seconds}} s",
@@ -1575,7 +1594,14 @@
       "privacy": "The code holds no personal data, is permanent and only changes when you press “New code”. If you think it was copied, create a new one.",
       "paidAt": "Membership date: {{date}}",
       "attendance": {
-        "open": "Open", "pdfHeading": "Attendance card", "pdfShow": "Show this code to the organizer", "download": "Download PDF", "downloading": "Preparing…", "downloadError": "Couldn't create the PDF. Please try again.", "showCode": "Show code", "hideCode": "Hide code",
+        "open": "Open",
+        "pdfHeading": "Attendance card",
+        "pdfShow": "Show this code to the organizer",
+        "download": "Download PDF",
+        "downloading": "Preparing…",
+        "downloadError": "Couldn't create the PDF. Please try again.",
+        "showCode": "Show code",
+        "hideCode": "Hide code",
         "title": "Activity attendance cards",
         "hint": "Each published activity has your personal code, valid for that activity only. Show it to the organizer, who scans it from the site and your attendance is recorded.",
         "error": "Couldn't load the attendance cards.",
@@ -1584,7 +1610,8 @@
       },
       "status": {
         "loading": "Creating the code…",
-        "ready": "The code is ready to scan.", "renewed": "New code created; the old one no longer works."
+        "ready": "The code is ready to scan.",
+        "renewed": "New code created; the old one no longer works."
       },
       "problem": {
         "forbidden": "Couldn't issue the code: your account isn't active right now. Please contact the administration.",
@@ -2591,7 +2618,12 @@
         "newVersionNote": "This challenge is published (version {{live}}). Saving creates a draft of version {{n}} and leaves the live one untouched until you publish; ongoing attempts continue on their version.",
         "legacyNote": "This older challenge’s content did not come from the builder. Saving a draft and publishing will build the content with the builder; past attempts keep the old content.",
         "stepsLabel": "Builder steps",
-        "steps": { "basics": "Basics", "content": "Content", "translations": "Translations & hints", "review": "Preview & publish" },
+        "steps": {
+          "basics": "Basics",
+          "content": "Content",
+          "translations": "Translations & hints",
+          "review": "Preview & publish"
+        },
         "prev": "Back",
         "next": "Next",
         "scheduleHint": "Optional: sets the window when players can see this challenge.",
@@ -3012,6 +3044,146 @@
       "download": "Download print PDF",
       "hint": "Print at 100%, two-sided on the long edge. If you change your QR code, reprint the card.",
       "unavailable": "Your card is not available right now."
+    }
+  },
+  "documents": {
+    "title": "Documents & Reports",
+    "subtitle": "Generate administrative PDF documents according to your permissions",
+    "quick": "Export PDF",
+    "report": "PDF report",
+    "sheet": "Attendance sheet",
+    "language": "Document language",
+    "paper": "Paper size",
+    "generate": "Generate and download PDF",
+    "generating": "Preparing...",
+    "progress": "{{done}} of {{total}}",
+    "done": "File downloaded.",
+    "sensitive": "This document contains sensitive data; share it only with authorised people.",
+    "cardsHint": "Saved print settings are used. For custom selection and design:",
+    "cardsOpen": "membership cards page",
+    "errors": {
+      "forbidden": "You are not allowed to export this document.",
+      "publishFirst": "Publish this activity’s attendance card first from the Activities page.",
+      "notFound": "Activity not found.",
+      "empty": "Nothing to export.",
+      "failed": "Could not generate the document. Try again."
+    },
+    "types": {
+      "members": {
+        "title": "Members list",
+        "desc": "Members with membership status and totals"
+      },
+      "attendance": {
+        "title": "Attendance sheet",
+        "desc": "Per activity, with a signature column"
+      },
+      "activities": {
+        "title": "Activities report",
+        "desc": "Period summary or single-activity report"
+      },
+      "finance": {
+        "title": "Financial report",
+        "desc": "Income, expenses and balance"
+      },
+      "board": {
+        "title": "Executive board",
+        "desc": "Active members and their positions"
+      },
+      "cards": {
+        "title": "Membership cards",
+        "desc": "Printing with the existing system"
+      }
+    },
+    "options": {
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "status": "Status",
+      "membership": "Membership",
+      "all": "All",
+      "activity": "Activity",
+      "chooseActivity": "Choose an activity",
+      "summary": "Summary of all activities",
+      "blankRows": "Extra blank rows",
+      "from": "From",
+      "to": "To",
+      "kind": "Type",
+      "category": "Category",
+      "email": "Include email addresses",
+      "phone": "Include phone numbers",
+      "markAttendance": "Show recorded attendance",
+      "attendedOnly": "Attendees only",
+      "attendeeNames": "Include attendee names",
+      "counterparty": "Include counterparty (may be a person’s name)",
+      "signatureColumn": "Signature column",
+      "signature": "Signature and stamp area"
+    },
+    "pdf": {
+      "org": "IAE Club — Embedded AI",
+      "generated": "Generated on",
+      "page": "Page {{page}} of {{pages}}",
+      "no": "No.",
+      "name": "Full name",
+      "university": "University",
+      "promotion": "Class",
+      "city": "City",
+      "track": "Track",
+      "status": "Status",
+      "membership": "Membership",
+      "email": "Email",
+      "phone": "Phone",
+      "total": "Total",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "paidSeason": "Paid members {{season}}",
+      "empty": "No data.",
+      "date": "Date",
+      "location": "Location",
+      "category": "Category",
+      "audience": "Audience",
+      "recorded": "Recorded",
+      "signature": "Signature",
+      "listed": "People listed",
+      "description": "Description",
+      "subActivities": "Sub-activities",
+      "titleCol": "Title",
+      "attendees": "Attendees",
+      "attendanceCount": "Present",
+      "totalAttendance": "Total attendance",
+      "period": "Period",
+      "allPeriods": "All periods",
+      "income": "Income",
+      "expense": "Expenses",
+      "net": "Period net",
+      "opening": "Opening balance",
+      "closing": "Closing balance",
+      "byCategory": "Summary by category",
+      "transactions": "Transactions",
+      "kind": "Type",
+      "counterparty": "Counterparty",
+      "amount": "Amount",
+      "noCategory": "Uncategorised",
+      "confidential": "Confidential financial document",
+      "position": "Position",
+      "memberStatus": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "activityStatus": {
+        "draft": "Draft",
+        "published": "Published",
+        "archived": "Archived"
+      },
+      "kinds": {
+        "income": "Income",
+        "expense": "Expense"
+      },
+      "sign": {
+        "president": "President (signature and stamp)",
+        "secretary": "General Secretary",
+        "treasurer": "Treasurer",
+        "organizer": "Activity organiser"
+      }
     }
   }
 }

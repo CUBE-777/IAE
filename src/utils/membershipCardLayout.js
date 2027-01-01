@@ -1,17 +1,20 @@
 /**
- * تنسيق الطباعة على A4 (مم). الشبكة متمركزة، ومواضع الظهر تُشتق بعكس مواضع الوجه نفسه
+ * تنسيق الطباعة على A4 (الافتراضي) أو A3 (مم). الشبكة متمركزة، ومواضع الظهر تُشتق بعكس مواضع الوجه نفسه
  * (لا بإعادة الحساب) فيتطابق الوجهان فيزيائيًا في الطباعة على الوجهين.
  */
 import { CARD_W, CARD_H } from './membershipCard.js';
 
 export const A4 = Object.freeze({ portrait: { w: 210, h: 297 }, landscape: { w: 297, h: 210 } });
 
+export const A3 = Object.freeze({ portrait: { w: 297, h: 420 }, landscape: { w: 420, h: 297 } });
+
 export const DEFAULT_PRINT = Object.freeze({
-  orientation: 'portrait', margin: 8, gap: 2, flip: 'long', offsetX: 0, offsetY: 0, cropMarks: true, bleed: 1, dpi: 450,
+  paper: 'a4', orientation: 'portrait', margin: 8, gap: 2, flip: 'long', offsetX: 0, offsetY: 0, cropMarks: true, bleed: 1, dpi: 450,
 });
 
-export function gridFor({ orientation = 'portrait', margin = 8, gap = 2 } = {}) {
-  const page = A4[orientation] || A4.portrait;
+export function gridFor({ paper = 'a4', orientation = 'portrait', margin = 8, gap = 2 } = {}) {
+  const sizes = paper === 'a3' ? A3 : A4;
+  const page = sizes[orientation] || sizes.portrait;
   const fit = (space, size) => Math.max(0, Math.floor((space - 2 * margin + gap + 1e-6) / (size + gap)));
   const cols = fit(page.w, CARD_W);
   const rows = fit(page.h, CARD_H);

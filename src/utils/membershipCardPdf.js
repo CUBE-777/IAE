@@ -26,13 +26,14 @@ export async function buildCardsPdf({ jsPDF, cards, options, sides = 'both', ren
   const pages = planPages(cards.length, options, sides);
   const { page } = gridFor(options);
   const orientation = options.orientation === 'landscape' ? 'l' : 'p';
-  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation, compress: true });
+  const format = options.paper === 'a3' ? 'a3' : 'a4';
+  const pdf = new jsPDF({ unit: 'mm', format, orientation, compress: true });
   const bleed = Math.min(+options.bleed || 0, (+options.gap || 0) / 2);
   const total = pages.reduce((n, p) => n + p.cards.length, 0);
   let done = 0;
 
   for (let p = 0; p < pages.length; p += 1) {
-    if (p) pdf.addPage('a4', orientation);
+    if (p) pdf.addPage(format, orientation);
     const { side, cards: placed } = pages[p];
     for (const slot of placed) {
       const card = cards[slot.index];
@@ -61,7 +62,8 @@ export async function buildCardsPdf({ jsPDF, cards, options, sides = 'both', ren
 /** صفحة اختبار محاذاة (وجهان): إطارات مرقّمة + علامات تصالب + مسطرة 100مم. النص لاتيني (خطوط PDF القياسية). */
 export function buildAlignmentTest(jsPDF, options) {
   const orientation = options.orientation === 'landscape' ? 'l' : 'p';
-  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation });
+  const format = options.paper === 'a3' ? 'a3' : 'a4';
+  const pdf = new jsPDF({ unit: 'mm', format, orientation });
   const slots = frontSlots(options);
   const draw = (label, boxes) => {
     pdf.setLineWidth(0.2);
@@ -80,7 +82,7 @@ export function buildAlignmentTest(jsPDF, options) {
     pdf.text('100 mm - print at 100% / actual size', 124, 5);
   };
   draw('FRONT', slots);
-  pdf.addPage('a4', orientation);
+  pdf.addPage(format, orientation);
   draw('BACK', slots.map((s) => backSlot(s, options)));
   return pdf;
 }

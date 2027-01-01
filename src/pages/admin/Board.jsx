@@ -5,6 +5,7 @@ import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import Modal from '../../components/admin/Modal';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { isReadOnlyRole } from '../../constants/roles';
+import QuickExportButton from '../../components/documents/QuickExportButton';
 import BoardFormModal from './BoardFormModal';
 import BoardProfileLinkModal from './BoardProfileLinkModal';
 import BoardProfileReviewModal from './BoardProfileReviewModal';
@@ -103,6 +104,7 @@ export default function Board() {
         subtitle={tr('يظهر هذا الترتيب في صفحة "المكتب" على الموقع العام')}
         actions={<>
           <Link className="admin-btn admin-btn-ghost" to="/admin/board/badges">{tr('شارات أعضاء المكتب')}</Link>
+          <QuickExportButton type="board" />
           {!readOnly && <button className="admin-quick-action" onClick={() => setFormTarget(null)}>{tr('+ إضافة عضو مكتب')}</button>}
         </>}
       />

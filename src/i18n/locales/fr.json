@@ -404,7 +404,8 @@
       "sectionCertificates": "Certificats",
       "internalFiles": "Fichiers internes",
       "sectionAccount": "Mon compte",
-      "security": "Sécurité du compte"
+      "security": "Sécurité du compte",
+      "documents": "Documents et rapports"
     },
     "roles": {
       "developer": "Développeur",
@@ -1351,7 +1352,12 @@
       "security": "Sécurité",
       "announcements": "Annonces",
       "newAnnouncements": "Nouvelles annonces",
-      "more": "Plus", "moreLabel": "Plus d'options", "tabsLabel": "Navigation rapide", "memberSince": "Adhérent", "install": "Installer l'application", "installIosHint": "Sur iPhone : touchez Partager puis « Sur l'écran d'accueil ».",
+      "more": "Plus",
+      "moreLabel": "Plus d'options",
+      "tabsLabel": "Navigation rapide",
+      "memberSince": "Adhérent",
+      "install": "Installer l'application",
+      "installIosHint": "Sur iPhone : touchez Partager puis « Sur l'écran d'accueil ».",
       "id": "Carte de membre",
       "boardCard": "Carte du bureau",
       "admin": "Panneau d'administration",
@@ -1441,7 +1447,11 @@
       "notMemberTitle": "Ce compte n'est pas un compte adhérent",
       "notMemberText": "Le compte utilisé n'est lié à aucun membre actif. Déconnectez-vous et utilisez votre compte adhérent.",
       "goAdmin": "Aller au panneau d'administration",
-      "tabs": { "label": "Sections de mon profil", "overview": "Ma carte", "private": "Mes données privées" },
+      "tabs": {
+        "label": "Sections de mon profil",
+        "overview": "Ma carte",
+        "private": "Mes données privées"
+      },
       "completeness": {
         "title": "Complétude de votre carte",
         "done": "Votre carte est complète. Merci !",
@@ -1456,7 +1466,10 @@
           "translations": "Une traduction française ou anglaise"
         }
       },
-      "preview": { "title": "Voici comment votre carte apparaît aux visiteurs", "hidden": "Votre carte n'est pas visible actuellement ; ceci est un aperçu de son rendu une fois affichée." },
+      "preview": {
+        "title": "Voici comment votre carte apparaît aux visiteurs",
+        "hidden": "Votre carte n'est pas visible actuellement ; ceci est un aperçu de son rendu une fois affichée."
+      },
       "hello": "Bonjour {{name}}",
       "cardTitle": "Votre carte sur le site",
       "cardText": "Voici les informations publiées sur la page des membres. Toute modification est validée par l'administration avant publication.",
@@ -1565,7 +1578,13 @@
       "qrLabel": "Code QR de vérification de votre adhésion",
       "refresh": "Réessayer",
       "fullscreen": "Plein écran",
-      "permanent": "Code permanent : il ne change que lorsque vous le renouvelez.", "regenerate": "Nouveau code", "regenerating": "Création…", "regenerateConfirmTitle": "Créer un nouveau code ?", "regenerateConfirmText": "Le code actuel cessera de fonctionner immédiatement, et toute copie imprimée ou capturée ne sera plus valable. Utilisez ceci si vous pensez que quelqu'un a copié votre code.", "regenerateYes": "Oui, créer un nouveau code", "regenerateNo": "Annuler",
+      "permanent": "Code permanent : il ne change que lorsque vous le renouvelez.",
+      "regenerate": "Nouveau code",
+      "regenerating": "Création…",
+      "regenerateConfirmTitle": "Créer un nouveau code ?",
+      "regenerateConfirmText": "Le code actuel cessera de fonctionner immédiatement, et toute copie imprimée ou capturée ne sera plus valable. Utilisez ceci si vous pensez que quelqu'un a copié votre code.",
+      "regenerateYes": "Oui, créer un nouveau code",
+      "regenerateNo": "Annuler",
       "fullscreenLabel": "Code d'adhésion en plein écran",
       "close": "Fermer",
       "expiresIn": "Ce code expire dans {{seconds}} s",
@@ -1575,7 +1594,14 @@
       "privacy": "Le code ne contient aucune donnée personnelle, est permanent et ne change que lorsque vous appuyez sur « Nouveau code ». Si vous pensez qu'on l'a copié, créez-en un nouveau.",
       "paidAt": "Date d'adhésion : {{date}}",
       "attendance": {
-        "open": "Ouvert", "pdfHeading": "Carte de présence", "pdfShow": "Présentez ce code à l'organisateur", "download": "Télécharger en PDF", "downloading": "Préparation…", "downloadError": "Impossible de créer le PDF. Réessayez.", "showCode": "Afficher le code", "hideCode": "Masquer le code",
+        "open": "Ouvert",
+        "pdfHeading": "Carte de présence",
+        "pdfShow": "Présentez ce code à l'organisateur",
+        "download": "Télécharger en PDF",
+        "downloading": "Préparation…",
+        "downloadError": "Impossible de créer le PDF. Réessayez.",
+        "showCode": "Afficher le code",
+        "hideCode": "Masquer le code",
         "title": "Cartes de présence aux activités",
         "hint": "Chaque activité publiée a un code personnel qui ne sert que pour elle. Montrez-le à l'organisateur : il le scanne depuis le site et votre présence est enregistrée.",
         "error": "Impossible de charger les cartes de présence.",
@@ -1584,7 +1610,8 @@
       },
       "status": {
         "loading": "Création du code…",
-        "ready": "Le code est prêt à être scanné.", "renewed": "Nouveau code créé ; l'ancien ne fonctionne plus."
+        "ready": "Le code est prêt à être scanné.",
+        "renewed": "Nouveau code créé ; l'ancien ne fonctionne plus."
       },
       "problem": {
         "forbidden": "Impossible de générer le code : votre compte n'est pas actif pour le moment. Contactez l'administration.",
@@ -2591,7 +2618,12 @@
         "newVersionNote": "Le défi est publié (version {{live}}). Tout enregistrement crée un brouillon de version {{n}} sans toucher au publié tant que vous ne le publiez pas ; les tentatives en cours continuent sur leur version.",
         "legacyNote": "Le contenu de ce défi existant ne vient pas de l’éditeur. Enregistrer un brouillon puis publier construira le contenu avec l’éditeur ; les tentatives passées gardent l’ancien contenu.",
         "stepsLabel": "Étapes de l’éditeur",
-        "steps": { "basics": "Informations de base", "content": "Contenu", "translations": "Traductions et indices", "review": "Aperçu et publication" },
+        "steps": {
+          "basics": "Informations de base",
+          "content": "Contenu",
+          "translations": "Traductions et indices",
+          "review": "Aperçu et publication"
+        },
         "prev": "Précédent",
         "next": "Suivant",
         "scheduleHint": "Facultatif : définit la période pendant laquelle les joueurs voient ce défi.",
@@ -3012,6 +3044,146 @@
       "download": "Télécharger le PDF à imprimer",
       "hint": "Imprimez à 100 %, recto verso bord long. Si vous changez de code QR, réimprimez la carte.",
       "unavailable": "Carte indisponible pour le moment."
+    }
+  },
+  "documents": {
+    "title": "Documents et rapports",
+    "subtitle": "Générez les documents administratifs en PDF selon vos droits",
+    "quick": "Exporter en PDF",
+    "report": "Rapport PDF",
+    "sheet": "Feuille de présence",
+    "language": "Langue du document",
+    "paper": "Format du papier",
+    "generate": "Générer et télécharger le PDF",
+    "generating": "Préparation...",
+    "progress": "{{done}} sur {{total}}",
+    "done": "Fichier téléchargé.",
+    "sensitive": "Ce document contient des données sensibles : partagez-le uniquement avec les personnes autorisées.",
+    "cardsHint": "Les réglages d’impression enregistrés sont utilisés. Pour une sélection précise et le design :",
+    "cardsOpen": "page des cartes de membre",
+    "errors": {
+      "forbidden": "Vous n’êtes pas autorisé à exporter ce document.",
+      "publishFirst": "Publiez d’abord la carte de présence de cette activité depuis la page des activités.",
+      "notFound": "Activité introuvable.",
+      "empty": "Aucune donnée à exporter.",
+      "failed": "La génération du document a échoué. Réessayez."
+    },
+    "types": {
+      "members": {
+        "title": "Liste des membres",
+        "desc": "Membres, adhésions et statistiques"
+      },
+      "attendance": {
+        "title": "Feuille de présence",
+        "desc": "Par activité, avec colonne de signature"
+      },
+      "activities": {
+        "title": "Rapport des activités",
+        "desc": "Synthèse d’une période ou rapport d’une activité"
+      },
+      "finance": {
+        "title": "Rapport financier",
+        "desc": "Recettes, dépenses et solde"
+      },
+      "board": {
+        "title": "Membres du bureau",
+        "desc": "Membres actifs et leurs fonctions"
+      },
+      "cards": {
+        "title": "Cartes de membre",
+        "desc": "Impression avec le système existant"
+      }
+    },
+    "options": {
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Paysage",
+      "status": "Statut",
+      "membership": "Adhésion",
+      "all": "Tous",
+      "activity": "Activité",
+      "chooseActivity": "Choisir une activité",
+      "summary": "Synthèse de toutes les activités",
+      "blankRows": "Lignes vides supplémentaires",
+      "from": "Du",
+      "to": "Au",
+      "kind": "Type",
+      "category": "Catégorie",
+      "email": "Inclure les e-mails",
+      "phone": "Inclure les téléphones",
+      "markAttendance": "Afficher les présences enregistrées",
+      "attendedOnly": "Présents uniquement",
+      "attendeeNames": "Inclure les noms des présents",
+      "counterparty": "Inclure le tiers (peut être un nom)",
+      "signatureColumn": "Colonne de signature",
+      "signature": "Zone de signature et cachet"
+    },
+    "pdf": {
+      "org": "Club IAE — IA Embarquée",
+      "generated": "Édité le",
+      "page": "Page {{page}} sur {{pages}}",
+      "no": "N°",
+      "name": "Nom complet",
+      "university": "Université",
+      "promotion": "Promotion",
+      "city": "Ville",
+      "track": "Filière",
+      "status": "Statut",
+      "membership": "Adhésion",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "total": "Total",
+      "paid": "À jour",
+      "unpaid": "Non à jour",
+      "paidSeason": "Adhérents {{season}}",
+      "empty": "Aucune donnée.",
+      "date": "Date",
+      "location": "Lieu",
+      "category": "Catégorie",
+      "audience": "Public visé",
+      "recorded": "Présence enregistrée",
+      "signature": "Signature",
+      "listed": "Personnes listées",
+      "description": "Description",
+      "subActivities": "Sous-activités",
+      "titleCol": "Titre",
+      "attendees": "Participants présents",
+      "attendanceCount": "Présents",
+      "totalAttendance": "Total des présences",
+      "period": "Période",
+      "allPeriods": "Toutes les périodes",
+      "income": "Recettes",
+      "expense": "Dépenses",
+      "net": "Solde de la période",
+      "opening": "Solde initial",
+      "closing": "Solde final",
+      "byCategory": "Synthèse par catégorie",
+      "transactions": "Détail des opérations",
+      "kind": "Type",
+      "counterparty": "Tiers",
+      "amount": "Montant",
+      "noCategory": "Sans catégorie",
+      "confidential": "Document financier confidentiel",
+      "position": "Fonction",
+      "memberStatus": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "activityStatus": {
+        "draft": "Brouillon",
+        "published": "Publiée",
+        "archived": "Archivée"
+      },
+      "kinds": {
+        "income": "Recette",
+        "expense": "Dépense"
+      },
+      "sign": {
+        "president": "Le président (signature et cachet)",
+        "secretary": "Le secrétaire général",
+        "treasurer": "Le trésorier",
+        "organizer": "L’organisateur"
+      }
     }
   }
 }

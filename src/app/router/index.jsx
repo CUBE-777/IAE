@@ -66,6 +66,7 @@ const Audit = lazy(() => import('../../pages/admin/Audit'));
 const Settings = lazy(() => import('../../pages/admin/Settings'));
 // لوحة إدارة الألعاب (المرحلة 3): super_admin/developer فقط في الواجهة، والحدّ الفعلي RLS/RPC عبر can_manage_games() (0052)
 const GamesAdmin = lazy(() => import('../../features/games/admin/pages/GamesAdmin'));
+const Documents = lazy(() => import('../../pages/admin/Documents'));
 const Budget = lazy(() => import('../../pages/admin/Budget'));
 const Security = lazy(() => import('../../pages/admin/Security'));
 const Certificates = lazy(() => import('../../pages/admin/Certificates'));
@@ -177,6 +178,8 @@ export const router = createBrowserRouter([
       { path: '/admin/gallery', element: protectedAdmin(ROLES_CONTENT_VIEW, <Gallery />) },
       { path: '/admin/announcements', element: protectedAdmin(ROLES_CONTENT_VIEW, <AdminAnnouncements />) },
       { path: '/admin/content', element: protectedAdmin(ROLES_CONTENT_VIEW, <Content />) },
+      // مركز الوثائق: متاح لكل مسؤول، وكل نوع وثيقة محكوم بدوره (constants/documents.js) ثم RLS
+      { path: '/admin/documents', element: protectedAdmin([], <Documents />) },
       { path: '/admin/internal-files', element: protectedAdmin(ROLES_INTERNAL_FILES_VIEW, <InternalFiles />) },
       { path: '/admin/budget', element: protectedAdmin(ROLES_BUDGET, <Budget />) },
       { path: '/admin/admins', element: protectedAdmin(ROLES_SUPER, <AdminUsers />) },
