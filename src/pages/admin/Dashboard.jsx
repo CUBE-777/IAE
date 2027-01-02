@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserPlus, CalendarPlus, ImagePlus, FileEdit } from 'lucide-react';
+import { UserPlus, CalendarPlus, ImagePlus, FileEdit, Users, Clock, Calendar, Image as ImageIcon, Megaphone } from 'lucide-react';
 import AdminLayout from '../../layouts/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import StatusBadge from '../../components/admin/StatusBadge';
@@ -13,6 +13,14 @@ import { fetchDashboardStats, fetchRecentMembershipRequests, fetchRecentAuditLog
 import { localeFor } from '../../utils/i18nContent';
 import { translateAuditDescription } from '../../utils/auditDescription';
 import { auditActionLabel } from '../../utils/auditActions';
+
+const STAT_ICONS = {
+  statMembers: Users,
+  statPending: Clock,
+  statActivities: Calendar,
+  statGallery: ImageIcon,
+  statAnnouncements: Megaphone,
+};
 
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
@@ -82,6 +90,7 @@ export default function Dashboard() {
 
   return (
     <AdminLayout>
+      <div className="admin-dashboard">
       <AdminPageHeader
         title={t('admin.dashboard.hello', { name: firstName })}
         subtitle={t('admin.dashboard.subtitle')}
@@ -102,15 +111,21 @@ export default function Dashboard() {
       ) : (
         <>
           <div className="admin-stat-grid">
-            {(stats || Array(5).fill(null)).map((s, i) => (
+            {(stats || Array(5).fill(null)).map((s, i) => {
+              const Icon = s && STAT_ICONS[s.key];
+              return (
               <div className="admin-stat-card" key={s ? s.key : i}>
-                <div className="admin-stat-label">{s ? t(`admin.dashboard.${s.key}`) : '...'}</div>
+                <div className="admin-stat-label">
+                  {Icon && <span className="admin-stat-icon" aria-hidden="true"><Icon size={17} /></span>}
+                  {s ? t(`admin.dashboard.${s.key}`) : '...'}
+                </div>
                 {/* 0 حقيقي يُعرض 0؛ الفشل يُعرض "—" مع تنبيه، ولا يُعرض 0 أبدًا عند الخطأ */}
                 <div className={`admin-stat-value${s?.error ? ' is-unavailable' : ''}`}>
                   {s ? (s.error ? t('admin.dashboard.statUnavailable') : s.value) : '–'}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           {someStatFailed && (
             <div className="admin-state-box admin-state-error" role="alert">
@@ -175,6 +190,7 @@ export default function Dashboard() {
             </table>
           </div>
         )}
+      </div>
       </div>
     </AdminLayout>
   );

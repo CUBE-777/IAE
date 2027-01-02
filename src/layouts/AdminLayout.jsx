@@ -179,7 +179,7 @@ export default function AdminLayout({ children }) {
               <span className="role">{t(`admin.roles.${profile.role}`, { defaultValue: profile.role })}</span>
             </div>
             <InstallAppButton />
-            <button type="button" className="admin-logout-btn" onClick={logout}>
+            <button type="button" className="admin-logout-btn" onClick={logout} title={t('admin.layout.logout')} aria-label={t('admin.layout.logout')}>
               <LogOut size={14} aria-hidden="true" style={{ verticalAlign: 'middle' }} />
               {t('admin.layout.logout')}
             </button>

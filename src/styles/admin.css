@@ -646,3 +646,28 @@
 @media (max-width: 720px) {
   .admin-member-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== تحسينات الشريط الجانبي ولوحة القيادة ===== */
+.admin-sidebar-nav { min-height: 0; }
+html[dir='rtl'] .admin-sidebar-link.active { box-shadow: inset -3px 0 0 var(--admin-accent); }
+html[dir='ltr'] .admin-collapse-btn svg { scale: -1 1; }
+
+@media (min-width: 981px) {
+  .admin-sidebar.collapsed .admin-sidebar-link > span:not(.icon) { display: none; }
+  .admin-sidebar.collapsed .admin-sidebar-brand { justify-content: center; padding-inline: 8px; }
+  .admin-sidebar.collapsed .admin-sidebar-section { font-size: 0; padding: 0; margin: 10px 12px; border-top: 1px solid var(--admin-border); }
+  .admin-sidebar.collapsed .admin-sidebar-lang { flex-direction: column; padding-inline: 6px; }
+  .admin-sidebar.collapsed .admin-sidebar-footer { padding-inline: 10px; }
+  .admin-sidebar.collapsed .admin-logout-btn { font-size: 0; }
+  .admin-sidebar.collapsed .admin-logout-btn svg { margin: 0; }
+}
+
+.admin-dashboard .admin-stat-label { display: flex; align-items: center; gap: 10px; line-height: 1.4; }
+.admin-stat-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--admin-accent-soft); color: var(--admin-accent); }
+.admin-dashboard .admin-data-table td:last-child { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .admin-dashboard .admin-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .admin-dashboard .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-dashboard .admin-panel { padding: 16px 14px; }
+}
